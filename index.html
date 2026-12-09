@@ -1,1246 +1,2154 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#06060c" />
-  <title>Сленг vs Литературный русский — интерактивная презентация</title>
-  <meta name="description" content="Интерактивная презентация о молодёжном сленге и литературном русском языке: словарь, переводчик диалогов и квест «Спаси Артемия на защите проекта»." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='.5' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Старославянизмы в «Пророке» А. С. Пушкина — проект по литературе</title>
+<meta name="description" content="Интерактивная презентация: старославянизмы в стихотворении А. С. Пушкина «Пророк». Теория, полный текст с подсказками, классификация слов и мини-тест для класса.">
+<meta name="author" content="Джалилов Артемий, 9А класс">
+<meta name="theme-color" content="#0b1220">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Старославянизмы в «Пророке» А. С. Пушкина">
+<meta property="og:description" content="Интерактивный проект по литературе: старославянизмы, их признаки и художественная роль в стихотворении «Пророк». Выполнил: Джалилов Артемий, 9А класс.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='38' fill='%23e3c26b' text-anchor='middle'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+<style>
+    /* ---------- основа ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+        margin: 0;
+        overflow: hidden;
+        color: #e9e3d3;
+        font-family: Georgia, "Times New Roman", "PT Serif", serif;
+        background-color: #080d17;
+        background-image:
+            radial-gradient(900px 600px at 12% 8%, rgba(38, 62, 110, .55), transparent 70%),
+            radial-gradient(700px 520px at 88% 92%, rgba(120, 86, 32, .22), transparent 72%),
+            linear-gradient(160deg, #0a1120 0%, #0d1526 45%, #080d17 100%);
+    }
+
+    /* мягкая виньетка по краям, чтобы центр экрана читался лучше */
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background: radial-gradient(ellipse at 50% 45%, transparent 40%, rgba(0, 0, 0, .6) 100%);
+    }
+
+    #dust {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    ::selection { background: rgba(227, 194, 107, .35); color: #fff8e6; }
+
+    :focus-visible { outline: 2px solid #e3c26b; outline-offset: 3px; }
+
+    .gold { color: #f0d79b; }
+
+    /* ---------- сцена и слайды ---------- */
+    .deck { position: fixed; inset: 0; z-index: 2; }
+
+    .slide {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        overflow-x: hidden;
+        overflow-y: auto;
+        padding: clamp(76px, 10vh, 108px) clamp(18px, 5vw, 64px) clamp(98px, 13vh, 122px);
+        opacity: 0;
+        visibility: hidden;
+        transform: translate3d(0, 26px, 0);
+        transition: opacity .55s ease, transform .55s ease, visibility .55s;
+        pointer-events: none;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(227, 194, 107, .35) transparent;
+    }
+
+    .slide.active { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
+
+    .slide > .wrap { width: 100%; max-width: 1120px; margin: auto; }
+
+    .slide::-webkit-scrollbar { width: 8px; }
+    .slide::-webkit-scrollbar-thumb { background: rgba(227, 194, 107, .3); border-radius: 8px; }
+    .slide::-webkit-scrollbar-track { background: transparent; }
+
+    /* лёгкое появление блоков при смене слайда */
+    .fade-up { opacity: 0; transform: translateY(14px); }
+
+    .slide.active .fade-up {
+        animation: rise .7s cubic-bezier(.2, .7, .3, 1) forwards;
+        animation-delay: var(--d, 0s);
+    }
+
+    @keyframes rise { to { opacity: 1; transform: none; } }
+
+    /* ---------- шапка ---------- */
+    .topbar {
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        z-index: 30;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px clamp(16px, 4vw, 40px) 26px;
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        background: linear-gradient(to bottom, rgba(8, 13, 23, .94), rgba(8, 13, 23, 0));
+    }
+
+    .brand {
+        font-size: .7rem;
+        letter-spacing: .24em;
+        text-transform: uppercase;
+        color: #cbb27c;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-width: 0;
+    }
+
+    .icon-btn {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 36px;
+        height: 36px;
+        padding: 0 14px;
+        font-family: inherit;
+        font-size: .72rem;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+        color: #e2cf9c;
+        background: rgba(227, 194, 107, .06);
+        border: 1px solid rgba(227, 194, 107, .35);
+        border-radius: 999px;
+        cursor: pointer;
+        transition: .25s;
+    }
+
+    .icon-btn:hover { background: rgba(227, 194, 107, .16); border-color: #e3c26b; }
+
+    .icon-btn.on {
+        background: rgba(227, 194, 107, .22);
+        border-color: #e3c26b;
+        color: #ffe9b3;
+    }
+
+    .icon-btn svg { width: 14px; height: 14px; display: block; }
+
+    .top-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-left: auto;
+        flex: none;
+    }
+
+    .progress-track {
+        position: absolute;
+        left: 0; right: 0; bottom: 0;
+        height: 2px;
+        background: rgba(255, 255, 255, .07);
+    }
+
+    .progress-fill {
+        height: 100%;
+        width: 16.66%;
+        background: linear-gradient(90deg, #8a6a2a, #ecd08a);
+        box-shadow: 0 0 12px rgba(233, 203, 128, .55);
+        transition: width .5s cubic-bezier(.4, 0, .2, 1);
+    }
+
+    /* ---------- подвал ---------- */
+    .bottombar {
+        position: fixed;
+        left: 0; right: 0; bottom: 0;
+        z-index: 30;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 20px clamp(16px, 4vw, 40px) calc(18px + env(safe-area-inset-bottom, 0px));
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        background: linear-gradient(to top, rgba(8, 13, 23, .95), rgba(8, 13, 23, 0));
+    }
+
+    .author {
+        font-size: .7rem;
+        letter-spacing: .05em;
+        color: #8e97a8;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .dots {
+        display: flex;
+        gap: 9px;
+        margin: 0 auto;
+        flex: none;
+    }
+
+    .dot {
+        width: 8px; height: 8px;
+        padding: 0;
+        border-radius: 50%;
+        border: 1px solid rgba(227, 194, 107, .45);
+        background: transparent;
+        cursor: pointer;
+        transition: .3s;
+    }
+
+    .dot:hover { background: rgba(227, 194, 107, .5); }
+
+    .dot.active {
+        background: #e3c26b;
+        border-color: #e3c26b;
+        box-shadow: 0 0 10px rgba(227, 194, 107, .7);
+        transform: scale(1.25);
+    }
+
+    .counter {
+        font-size: .74rem;
+        letter-spacing: .12em;
+        color: #cbb27c;
+        flex: none;
+    }
+
+    .nav { display: flex; gap: 9px; flex: none; }
+
+    .nav button {
+        width: 42px; height: 42px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        color: #f0dfb4;
+        background: rgba(227, 194, 107, .07);
+        border: 1px solid rgba(227, 194, 107, .4);
+        border-radius: 50%;
+        cursor: pointer;
+        transition: .25s;
+    }
+
+    .nav button:hover:not(:disabled) {
+        background: #e3c26b;
+        color: #161206;
+        border-color: #e3c26b;
+        box-shadow: 0 6px 22px -8px rgba(227, 194, 107, .7);
+    }
+
+    .nav button:disabled { opacity: .25; cursor: default; }
+
+    /* ---------- общие элементы ---------- */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: .92rem;
+        letter-spacing: .06em;
+        padding: 14px 28px;
+        border-radius: 999px;
+        border: 1px solid rgba(227, 194, 107, .55);
+        color: #f3e7c6;
+        background: linear-gradient(180deg, rgba(227, 194, 107, .14), rgba(227, 194, 107, .04));
+        cursor: pointer;
+        transition: .3s;
+    }
+
+    .btn:hover {
+        border-color: #e3c26b;
+        background: linear-gradient(180deg, rgba(227, 194, 107, .28), rgba(227, 194, 107, .1));
+        transform: translateY(-1px);
+    }
+
+    .btn.primary {
+        background: linear-gradient(180deg, #ecd08a, #b8933f);
+        color: #191307;
+        border-color: transparent;
+        font-weight: 600;
+        box-shadow: 0 14px 34px -16px rgba(227, 194, 107, .8);
+    }
+
+    .btn.primary:hover { filter: brightness(1.06); }
+
+    .s-head { margin-bottom: clamp(16px, 2.6vh, 28px); }
+
+    .s-kicker {
+        margin: 0 0 8px;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: .68rem;
+        letter-spacing: .28em;
+        text-transform: uppercase;
+        color: #b8923f;
+    }
+
+    .s-title {
+        margin: 0 0 10px;
+        font-weight: 400;
+        font-size: clamp(1.55rem, 3.4vw, 2.55rem);
+        line-height: 1.15;
+        color: #f6eeda;
+    }
+
+    .s-sub {
+        margin: 0;
+        max-width: 72ch;
+        font-size: clamp(.92rem, 1.5vw, 1.04rem);
+        line-height: 1.6;
+        color: #a9b3c4;
+    }
+
+    .hairline {
+        height: 1px;
+        margin-top: 16px;
+        background: linear-gradient(90deg, rgba(227, 194, 107, .55), rgba(227, 194, 107, .05) 60%, transparent);
+    }
+
+    /* ---------- титульный слайд ---------- */
+    .title-frame {
+        position: relative;
+        margin: 0 auto;
+        max-width: 900px;
+        padding: clamp(22px, min(6vw, 5vh), 56px) clamp(20px, 5vw, 56px);
+        text-align: center;
+        border: 1px solid rgba(227, 194, 107, .25);
+        background:
+            radial-gradient(600px 320px at 50% 0%, rgba(227, 194, 107, .07), transparent 70%),
+            linear-gradient(180deg, rgba(255, 255, 255, .025), rgba(255, 255, 255, 0));
+    }
+
+    /* уголки рамки, как на старом листе */
+    .title-frame i {
+        position: absolute;
+        width: 22px; height: 22px;
+        border: 1px solid #d9b96a;
+        pointer-events: none;
+    }
+
+    .title-frame i.tl { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+    .title-frame i.tr { top: -1px; right: -1px; border-left: 0; border-bottom: 0; }
+    .title-frame i.bl { bottom: -1px; left: -1px; border-right: 0; border-top: 0; }
+    .title-frame i.br { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
+
+    .kicker {
+        margin: 0 0 clamp(10px, 2vh, 18px);
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: .68rem;
+        letter-spacing: .32em;
+        text-transform: uppercase;
+        color: #b8923f;
+    }
+
+    .title-frame h1 {
+        margin: 0;
+        font-weight: 400;
+        line-height: 1.1;
+        font-size: clamp(1.75rem, min(5.2vw, 5.6vh), 4.2rem);
+        color: #f4ecd9;
+        text-wrap: balance;
+    }
+
+    .orn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        margin: clamp(14px, 2.4vh, 24px) auto;
+        color: #c9a85c;
+    }
+
+    .orn::before, .orn::after {
+        content: "";
+        height: 1px;
+        width: min(150px, 18vw);
+    }
+
+    .orn::before { background: linear-gradient(90deg, transparent, #b8923f); }
+    .orn::after { background: linear-gradient(90deg, #b8923f, transparent); }
+
+    .orn span { font-size: .78rem; letter-spacing: .3em; }
+
+    .lead {
+        margin: 0 auto;
+        max-width: 46ch;
+        font-style: italic;
+        font-size: clamp(.95rem, 1.6vw, 1.12rem);
+        line-height: 1.55;
+        color: #c2c9d6;
+    }
+
+    .author-line {
+        margin: clamp(18px, 3vh, 30px) 0 0;
+        font-size: .95rem;
+        letter-spacing: .04em;
+        color: #d8dce4;
+    }
+
+    .author-line strong { color: #f0d79b; font-weight: 400; }
+
+    .title-frame .btn { margin-top: clamp(16px, 2.6vh, 26px); }
+
+    .hint {
+        margin: clamp(12px, 2vh, 20px) 0 0;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: .7rem;
+        letter-spacing: .06em;
+        color: #7c8595;
+    }
+
+    /* ---------- слайд 2: теория ---------- */
+    .feat-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+        margin-top: 22px;
+    }
+
+    .feat {
+        position: relative;
+        padding: 20px 22px;
+        border: 1px solid rgba(227, 194, 107, .18);
+        border-radius: 14px;
+        background: linear-gradient(155deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .012));
+        transition: .3s;
+    }
+
+    .feat:hover {
+        border-color: rgba(227, 194, 107, .45);
+        transform: translateY(-2px);
+    }
+
+    .feat-k {
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: .66rem;
+        letter-spacing: .22em;
+        color: #8a6a2a;
+    }
+
+    .feat h3 {
+        margin: 9px 0 8px;
+        font-weight: 400;
+        font-size: clamp(1.02rem, 1.7vw, 1.18rem);
+        color: #f2e6c8;
+    }
+
+    .feat p {
+        margin: 0 0 14px;
+        font-size: .9rem;
+        line-height: 1.55;
+        color: #aab3c3;
+    }
+
+    .pairs {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        font-size: .92rem;
+        color: #e6d3a3;
+    }
+
+    .pairs span {
+        padding: 4px 10px;
+        border-radius: 6px;
+        background: rgba(227, 194, 107, .09);
+        border: 1px solid rgba(227, 194, 107, .18);
+    }
+
+    .pairs i { font-style: normal; font-size: .75rem; color: #6f7a8c; }
+
+    .note {
+        margin: 20px 0 0;
+        padding-left: 14px;
+        border-left: 2px solid rgba(227, 194, 107, .4);
+        font-size: .88rem;
+        line-height: 1.6;
+        color: #9aa4b6;
+    }
+
+    /* ---------- слайд 3: текст ---------- */
+    .poem-wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(250px, .72fr);
+        gap: 26px;
+        align-items: start;
+        margin-top: 20px;
+    }
+
+    .poem {
+        max-height: calc(100vh - 340px);
+        max-height: clamp(300px, calc(100dvh - 340px), 860px);
+        overflow: auto;
+        padding: clamp(18px, 3vw, 32px);
+        border: 1px solid rgba(227, 194, 107, .18);
+        border-radius: 16px;
+        background: linear-gradient(170deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .01));
+        scrollbar-width: thin;
+        scrollbar-color: rgba(227, 194, 107, .35) transparent;
+    }
+
+    .poem::-webkit-scrollbar { width: 8px; }
+    .poem::-webkit-scrollbar-thumb { background: rgba(227, 194, 107, .3); border-radius: 8px; }
+
+    .poem-by {
+        margin: 0 0 18px;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: .68rem;
+        letter-spacing: .18em;
+        text-transform: uppercase;
+        color: #8e97a8;
+    }
+
+    .stanza {
+        margin: 0 0 1.15em;
+        line-height: 1.82;
+        font-size: clamp(1rem, 1.45vw, 1.2rem);
+        color: #e8e0cc;
+    }
+
+    .stanza:last-child { margin-bottom: 0; }
+
+    .stanza .line { display: block; }
+
+    /* подсвеченное старославянское слово */
+    .slav {
+        color: #efd18d;
+        border-bottom: 1px dashed rgba(227, 194, 107, .5);
+        border-radius: 3px;
+        padding: 0 1px;
+        cursor: help;
+        transition: color .25s, background .25s;
+    }
+
+    .slav:hover, .slav:focus-visible {
+        color: #fff6dc;
+        background: rgba(227, 194, 107, .16);
+        border-bottom-style: solid;
+        outline: none;
+    }
+
+    .slav.seen {
+        background: rgba(227, 194, 107, .08);
+        border-bottom-style: solid;
+        border-bottom-color: rgba(227, 194, 107, .7);
+    }
+
+    .side-card {
+        margin-bottom: 14px;
+        padding: 20px;
+        border: 1px solid rgba(255, 255, 255, .08);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, .03);
+    }
+
+    .side-card h3 {
+        margin: 0 0 10px;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: .68rem;
+        letter-spacing: .2em;
+        text-transform: uppercase;
+        font-weight: 600;
+        color: #b8923f;
+    }
+
+    .side-card p {
+        margin: 0;
+        font-size: .86rem;
+        line-height: 1.6;
+        color: #a9b3c4;
+    }
+
+    .counter-big {
+        font-size: 2rem;
+        line-height: 1;
+        color: #f0d79b;
+    }
+
+    .counter-big b { font-weight: 400; }
+
+    .counter-big small {
+        font-size: .8rem;
+        color: #8e97a8;
+        letter-spacing: .03em;
+    }
+
+    .seen-bar {
+        height: 4px;
+        margin-top: 12px;
+        border-radius: 4px;
+        background: rgba(255, 255, 255, .08);
+        overflow: hidden;
+    }
+
+    .seen-bar i {
+        display: block;
+        height: 100%;
+        width: 0;
+        border-radius: 4px;
+        background: linear-gradient(90deg, #8a6a2a, #ecd08a);
+        transition: width .4s ease;
+    }
+
+    .all-found {
+        margin-top: 10px;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: .7rem;
+        letter-spacing: .04em;
+        color: #e3c26b;
+        opacity: 0;
+        transform: translateY(4px);
+        transition: opacity .4s, transform .4s;
+    }
+
+    .all-found.show { opacity: 1; transform: none; }
+
+    .legend-item {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        margin-top: 10px;
+        font-size: .86rem;
+        color: #c3cad7;
+    }
+
+    .legend-item b {
+        color: #efd18d;
+        font-weight: 400;
+        border-bottom: 1px dashed rgba(227, 194, 107, .5);
+        padding: 0 1px;
+    }
+
+    /* всплывающая карточка */
+    .tip {
+        position: fixed;
+        top: 0; left: 0;
+        z-index: 60;
+        width: max-content;
+        max-width: min(310px, calc(100vw - 24px));
+        padding: 14px 17px;
+        border: 1px solid rgba(227, 194, 107, .5);
+        border-radius: 13px;
+        background: rgba(18, 27, 45, .97);
+        box-shadow: 0 22px 50px -18px rgba(0, 0, 0, .85), 0 0 0 1px rgba(0, 0, 0, .3);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(4px) scale(.97);
+        transition: opacity .2s ease, transform .2s ease, visibility .2s;
+        pointer-events: none;
+    }
+
+    .tip.show {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+    .tip-flag {
+        display: inline-block;
+        margin-bottom: 7px;
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: .6rem;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: #d9bd7f;
+        background: rgba(227, 194, 107, .1);
+        border: 1px solid rgba(227, 194, 107, .25);
+    }
+
+    .tip-word {
+        font-size: 1.35rem;
+        line-height: 1.2;
+        color: #f4ddb0;
+    }
+
+    .tip-mean {
+        margin-top: 5px;
+        font-size: .88rem;
+        line-height: 1.5;
+        color: #c2cad8;
+    }
+
+    /* ---------- слайд 4: классификация ---------- */
+    .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 20px 0 4px;
+    }
+
+    .chip {
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: .8rem;
+        letter-spacing: .02em;
+        padding: 8px 16px;
+        border-radius: 999px;
+        border: 1px solid rgba(227, 194, 107, .3);
+        background: rgba(255, 255, 255, .03);
+        color: #cfd6e2;
+        cursor: pointer;
+        transition: .25s;
+    }
+
+    .chip:hover { border-color: rgba(227, 194, 107, .7); }
+
+    .chip.active {
+        background: #e3c26b;
+        border-color: #e3c26b;
+        color: #171208;
+        font-weight: 600;
+    }
+
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+        gap: 12px;
+        margin-top: 16px;
+    }
+
+    .filter-card {
+        padding: 15px 17px;
+        border: 1px solid rgba(227, 194, 107, .16);
+        border-radius: 13px;
+        background: linear-gradient(160deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .012));
+        animation: cardIn .35s both;
+        transition: border-color .25s, transform .25s;
+    }
+
+    .filter-card:hover { border-color: rgba(227, 194, 107, .45); transform: translateY(-2px); }
+
+    .filter-card.hide { display: none; }
+
+    @keyframes cardIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    .filter-card .w {
+        font-size: 1.16rem;
+        color: #f0d79b;
+        letter-spacing: .01em;
+    }
+
+    .filter-card .m {
+        margin-top: 4px;
+        font-size: .84rem;
+        line-height: 1.45;
+        color: #b7bfce;
+    }
+
+    .filter-card .g {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 10px;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: .6rem;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: #7f8899;
+    }
+
+    .filter-card .g::before {
+        content: "";
+        width: 6px; height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+    .filter-card[data-group="phon"] .g { color: #7fb6e8; }
+    .filter-card[data-group="word"] .g { color: #d3a3e0; }
+    .filter-card[data-group="lex"] .g { color: #e8c477; }
+
+    /* ---------- слайд 5: роль ---------- */
+    .role-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 20px;
+    }
+
+    .role {
+        padding: 18px 20px;
+        border: 1px solid rgba(227, 194, 107, .16);
+        border-radius: 14px;
+        background: linear-gradient(150deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .012));
+    }
+
+    .role h3 {
+        margin: 0 0 8px;
+        font-weight: 400;
+        font-size: 1.1rem;
+        color: #f2e6c8;
+    }
+
+    .role p {
+        margin: 0;
+        font-size: .88rem;
+        line-height: 1.6;
+        color: #aab3c3;
+    }
+
+    .axis {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 14px;
+        padding: 12px 18px;
+        border: 1px dashed rgba(227, 194, 107, .28);
+        border-radius: 12px;
+        background: rgba(227, 194, 107, .03);
+        font-size: .88rem;
+        color: #b7bfce;
+    }
+
+    .axis b { font-weight: 400; color: #f0d79b; }
+
+    .axis .arr { color: #8a6a2a; font-size: 1rem; letter-spacing: .2em; }
+
+    .axis-tag {
+        padding-left: 14px;
+        border-left: 1px solid rgba(255, 255, 255, .12);
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: .62rem;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+        color: #8e97a8;
+    }
+
+    .quote {
+        margin-top: 18px;
+        padding: clamp(18px, 3vw, 28px);
+        border: 1px solid rgba(227, 194, 107, .22);
+        border-radius: 16px;
+        background:
+            radial-gradient(500px 200px at 20% 0%, rgba(227, 194, 107, .08), transparent 70%),
+            rgba(255, 255, 255, .02);
+        text-align: center;
+    }
+
+    .quote p {
+        margin: 0;
+        font-style: italic;
+        font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+        line-height: 1.55;
+        color: #f2e3bd;
+    }
+
+    .quote .gloss {
+        margin-top: 10px;
+        font-style: normal;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: .76rem;
+        letter-spacing: .04em;
+        color: #8e97a8;
+    }
+
+    .conclusion {
+        margin: 16px 0 0;
+        font-size: .9rem;
+        line-height: 1.6;
+        color: #b7bfce;
+    }
+
+    .conclusion b { color: #f0d79b; font-weight: 400; }
+
+    /* ---------- слайд 6: тест ---------- */
+    .quiz-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin: 18px 0 12px;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: .76rem;
+        letter-spacing: .04em;
+    }
+
+    #quizScore { color: #e3c26b; }
+
+    .quiz-hint { color: #7f8899; }
+
+    .q {
+        margin-bottom: 12px;
+        padding: 16px 18px;
+        border: 1px solid rgba(255, 255, 255, .08);
+        border-left: 2px solid rgba(227, 194, 107, .55);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, .028);
+    }
+
+    .qt {
+        margin-bottom: 11px;
+        font-size: clamp(.95rem, 1.4vw, 1.04rem);
+        line-height: 1.5;
+        color: #f0ead9;
+    }
+
+    .qnum {
+        display: inline-block;
+        margin-right: 8px;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: .7rem;
+        letter-spacing: .1em;
+        color: #b8923f;
+    }
+
+    .opts { display: grid; gap: 7px; }
+
+    .opt {
+        text-align: left;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: .87rem;
+        line-height: 1.4;
+        padding: 10px 15px;
+        border-radius: 9px;
+        border: 1px solid rgba(255, 255, 255, .11);
+        background: rgba(255, 255, 255, .025);
+        color: #dbe2ee;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    .opt:hover:not(:disabled) {
+        border-color: rgba(227, 194, 107, .55);
+        background: rgba(227, 194, 107, .07);
+    }
+
+    .opt:disabled { cursor: default; }
+
+    .opt.right {
+        border-color: #63c98c;
+        background: rgba(90, 190, 130, .16);
+        color: #c6f5da;
+    }
+
+    .opt.wrong {
+        border-color: #e0796a;
+        background: rgba(220, 90, 80, .14);
+        color: #ffd2cb;
+    }
+
+    .why {
+        margin-top: 10px;
+        padding-top: 9px;
+        border-top: 1px dashed rgba(255, 255, 255, .1);
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: .8rem;
+        line-height: 1.55;
+        color: #a9b3c4;
+    }
+
+    .result {
+        display: none;
+        margin-top: 18px;
+        padding: 26px 22px;
+        border: 1px solid rgba(227, 194, 107, .35);
+        border-radius: 16px;
+        text-align: center;
+        background:
+            radial-gradient(500px 220px at 50% 0%, rgba(227, 194, 107, .1), transparent 70%),
+            rgba(255, 255, 255, .025);
+    }
+
+    .result.show { display: block; animation: cardIn .5s both; }
+
+    .score-num {
+        font-size: clamp(2.4rem, 5vw, 3.2rem);
+        line-height: 1.1;
+        color: #f0d79b;
+    }
+
+    .res-grade {
+        margin-top: 4px;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: .8rem;
+        letter-spacing: .18em;
+        text-transform: uppercase;
+        color: #b8923f;
+    }
+
+    .res-text {
+        margin: 14px auto 18px;
+        max-width: 52ch;
+        font-size: .92rem;
+        line-height: 1.6;
+        color: #c2cad8;
+    }
+
+    /* ---------- меню слайдов ---------- */
+    .menu {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 22px;
+        background: rgba(5, 8, 14, .85);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity .3s ease, visibility .3s;
+    }
+
+    .menu.open { opacity: 1; visibility: visible; }
+
+    .menu-inner { width: min(560px, 100%); }
+
+    .menu-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: .7rem;
+        letter-spacing: .24em;
+        text-transform: uppercase;
+        color: #b8923f;
+    }
+
+    .menu-close {
+        width: 36px; height: 36px;
+        border-radius: 50%;
+        border: 1px solid rgba(227, 194, 107, .35);
+        background: transparent;
+        color: #e2cf9c;
+        font-size: 1.1rem;
+        line-height: 1;
+        cursor: pointer;
+        transition: .25s;
+    }
+
+    .menu-close:hover { background: rgba(227, 194, 107, .15); }
+
+    .menu-list { display: grid; gap: 7px; }
+
+    .menu-item {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        width: 100%;
+        padding: 13px 18px;
+        text-align: left;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: .98rem;
+        color: #dfe5ef;
+        background: rgba(255, 255, 255, .03);
+        border: 1px solid rgba(255, 255, 255, .08);
+        border-radius: 11px;
+        cursor: pointer;
+        transition: .25s;
+    }
+
+    .menu-item:hover {
+        border-color: rgba(227, 194, 107, .5);
+        background: rgba(227, 194, 107, .08);
+        transform: translateX(3px);
+    }
+
+    .menu-item.active { border-color: #e3c26b; color: #f7e6b9; }
+
+    .mi-num {
+        font-family: "Segoe UI", system-ui, sans-serif;
+        font-size: .68rem;
+        letter-spacing: .14em;
+        color: #b8923f;
+    }
+
+    /* ---------- адаптив ---------- */
+    @media (max-width: 900px) {
+        .poem-wrap { grid-template-columns: 1fr; }
+        .poem { max-height: none; }
+        .side-card { margin-bottom: 10px; }
+    }
+
+    @media (max-width: 760px) {
+        .feat-grid { grid-template-columns: 1fr; }
+        .role-grid { grid-template-columns: 1fr; }
+        .brand { font-size: .62rem; letter-spacing: .18em; }
+        .author { font-size: .62rem; }
+        .dots { gap: 7px; }
+        .dot { width: 7px; height: 7px; }
+        .nav button { width: 40px; height: 40px; }
+        .bottombar { gap: 10px; }
+        .counter { display: none; }
+    }
+
+    @media (max-width: 520px) {
+        .topbar { padding: 12px 14px 22px; }
+        .bottombar { padding: 16px 14px 14px; }
+        .brand { max-width: 46vw; }
+        .dots { display: none; }
+        .author { max-width: 62vw; }
+        .title-frame .btn { width: 100%; justify-content: center; }
+        .cards { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+
+        /* на узких экранах меню остаётся только иконкой */
+        #menuBtn {
+            width: 36px;
+            padding: 0;
+            font-size: 0;
+            letter-spacing: 0;
+        }
+        #menuBtn::before {
+            content: "☰";
+            font-size: .95rem;
+        }
+    }
+
+    /* ---------- крупнее для проектора: чтобы читалось с последних рядов ---------- */
+    .s-title { font-size: clamp(1.9rem, 3.9vw, 3.1rem); }
+    .s-sub { font-size: clamp(1rem, 1.9vw, 1.22rem); }
+    .feat p, .role p, .side-card p { font-size: clamp(1rem, 1.7vh, 1.14rem); }
+    .feat h3, .role h3 { font-size: clamp(1.15rem, 2.2vh, 1.45rem); }
+    .pairs { font-size: 1rem; }
+    .note, .conclusion { font-size: 1rem; }
+    .poem .stanza { font-size: clamp(1.2rem, 3vh, 1.75rem); line-height: 1.6; }
+    .poem .stanza { margin-bottom: .95em; }
+    .filter-card .w { font-size: 1.3rem; }
+    .filter-card .m { font-size: 1rem; }
+    .filter-card .g { font-size: .64rem; }
+    .qt { font-size: clamp(1.08rem, 2.2vh, 1.32rem); }
+    .opt { font-size: clamp(1rem, 1.8vh, 1.12rem); }
+    .quote p { font-size: clamp(1.15rem, 2.3vh, 1.5rem); }
+    .axis { font-size: 1rem; }
+    .tip-mean { font-size: .95rem; }
+    .res-text { font-size: 1rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: .001ms !important;
+            animation-delay: 0s !important;
+            transition-duration: .001ms !important;
+        }
+        .fade-up { opacity: 1; transform: none; }
+    }
+</style>
 </head>
 <body>
 
-  <svg class="svg-defs" aria-hidden="true" focusable="false">
-    <defs>
-      <pattern id="p-polo" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
-        <rect width="9" height="9" fill="#fbf7ec"></rect>
-        <line x1="0" y1="0" x2="0" y2="9" stroke="#ded4bf" stroke-width="1.6" opacity="0.8"></line>
-      </pattern>
-
-      <pattern id="p-jeans" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-22)">
-        <rect width="8" height="8" fill="#3f5f92"></rect>
-        <line x1="0" y1="0" x2="0" y2="8" stroke="#2d4a76" stroke-width="2" opacity="0.7"></line>
-      </pattern>
-
-      <pattern id="p-hair" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
-        <rect width="7" height="7" fill="#8a5a3a"></rect>
-        <line x1="0" y1="0" x2="0" y2="7" stroke="#6a4228" stroke-width="1.8" opacity="0.75"></line>
-      </pattern>
-
-      <pattern id="p-hair-teacher" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
-        <rect width="7" height="7" fill="#dfc27f"></rect>
-        <line x1="0" y1="0" x2="0" y2="7" stroke="#b69657" stroke-width="1.9" opacity="0.8"></line>
-      </pattern>
-
-      <pattern id="p-cyan" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-22)">
-        <rect width="8" height="8" fill="#2f9fb8"></rect>
-        <line x1="0" y1="0" x2="0" y2="8" stroke="#237f95" stroke-width="1.9" opacity="0.7"></line>
-      </pattern>
-
-      <pattern id="p-white-blouse" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(26)">
-        <rect width="9" height="9" fill="#fbf8ef"></rect>
-        <line x1="0" y1="0" x2="0" y2="9" stroke="#e1d8c6" stroke-width="1.6" opacity="0.85"></line>
-      </pattern>
-
-      <pattern id="p-navy" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
-        <rect width="8" height="8" fill="#30496a"></rect>
-        <line x1="0" y1="0" x2="0" y2="8" stroke="#24374f" stroke-width="1.9" opacity="0.8"></line>
-      </pattern>
-
-      <pattern id="p-shoe" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
-        <rect width="9" height="9" fill="#f7f3e8"></rect>
-        <line x1="0" y1="0" x2="0" y2="9" stroke="#ddd3c0" stroke-width="1.5" opacity="0.8"></line>
-      </pattern>
-
-      <pattern id="p-coral" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
-        <rect width="8" height="8" fill="#d96c4f"></rect>
-        <line x1="0" y1="0" x2="0" y2="8" stroke="#b94f36" stroke-width="1.8" opacity="0.65"></line>
-      </pattern>
-
-      <pattern id="p-mustard" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(16)">
-        <rect width="8" height="8" fill="#e8b23a"></rect>
-        <line x1="0" y1="0" x2="0" y2="8" stroke="#c9901b" stroke-width="1.7" opacity="0.55"></line>
-      </pattern>
-
-      <pattern id="p-teal" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
-        <rect width="8" height="8" fill="#2f5d63"></rect>
-        <line x1="0" y1="0" x2="0" y2="8" stroke="#23464b" stroke-width="1.8" opacity="0.75"></line>
-      </pattern>
-
-      <pattern id="p-blue" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)">
-        <rect width="8" height="8" fill="#3f6fa8"></rect>
-        <line x1="0" y1="0" x2="0" y2="8" stroke="#2f5280" stroke-width="1.9" opacity="0.75"></line>
-      </pattern>
-
-      <pattern id="p-wood" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(3)">
-        <rect width="10" height="10" fill="#d9ad76"></rect>
-        <path d="M0 3 C3 2 7 4 10 3" fill="none" stroke="#b9844f" stroke-width="1.4" opacity="0.55"></path>
-        <path d="M0 8 C4 7 6 9 10 8" fill="none" stroke="#c4955c" stroke-width="1.2" opacity="0.5"></path>
-      </pattern>
-
-      <pattern id="p-board" width="26" height="26" patternUnits="userSpaceOnUse">
-        <rect width="26" height="26" fill="#2f5b4b"></rect>
-        <path d="M0 18 C8 14 16 20 26 15" fill="none" stroke="#284e40" stroke-width="4" opacity="0.35"></path>
-        <path d="M2 6 C9 3 15 8 24 4" fill="none" stroke="#386957" stroke-width="2" opacity="0.3"></path>
-      </pattern>
-
-      <pattern id="p-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
-        <line x1="0" y1="0" x2="0" y2="6" stroke="#2e2a2f" stroke-width="1" opacity="0.18"></line>
-      </pattern>
-
-      <filter id="rough" x="-8%" y="-8%" width="116%" height="116%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.016 0.024" numOctaves="2" seed="7" result="noise"></feTurbulence>
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.7" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
-      </filter>
-
-      <filter id="rough-soft" x="-10%" y="-10%" width="120%" height="120%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="1" seed="12" result="noise"></feTurbulence>
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.9" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
-      </filter>
-
-      <!-- ================= ОБЩИЕ ЧАСТИ АРТЕМИЯ ================= -->
-
-      <g id="art-shoe-left">
-        <path d="M120 508 C105 510 90 520 89 532 C88 543 100 549 116 547 L145 545 C152 543 151 534 145 528 L133 512 Z"
-              fill="url(#p-shoe)" stroke="#2e2a2f" stroke-width="3" stroke-linejoin="round"></path>
-        <path d="M91 540 C110 546 132 545 146 541" fill="none" stroke="#2e2a2f" stroke-width="2.3" opacity="0.75" stroke-linecap="round"></path>
-        <path d="M97 532 C108 526 120 526 129 532" fill="none" stroke="#d96c4f" stroke-width="5" stroke-linecap="round"></path>
-        <path d="M116 521 l11 3 M112 529 l12 3 M109 537 l12 3" fill="none" stroke="#2e2a2f" stroke-width="1.7" stroke-linecap="round"></path>
-      </g>
-
-      <g id="art-shoe-right">
-        <path d="M180 508 C195 510 210 520 211 532 C212 543 200 549 184 547 L155 545 C148 543 149 534 155 528 L167 512 Z"
-              fill="url(#p-shoe)" stroke="#2e2a2f" stroke-width="3" stroke-linejoin="round"></path>
-        <path d="M209 540 C190 546 168 545 154 541" fill="none" stroke="#2e2a2f" stroke-width="2.3" opacity="0.75" stroke-linecap="round"></path>
-        <path d="M203 532 C192 526 180 526 171 532" fill="none" stroke="#d96c4f" stroke-width="5" stroke-linecap="round"></path>
-        <path d="M184 521 l-11 3 M188 529 l-12 3 M191 537 l-12 3" fill="none" stroke="#2e2a2f" stroke-width="1.7" stroke-linecap="round"></path>
-      </g>
-
-      <g id="art-legs">
-        <path d="M132 366 C128 414 124 468 126 510" fill="none" stroke="#2e2a2f" stroke-width="40" stroke-linecap="round"></path>
-        <path d="M168 366 C172 414 176 468 174 510" fill="none" stroke="#2e2a2f" stroke-width="40" stroke-linecap="round"></path>
-        <path d="M132 366 C128 414 124 468 126 510" fill="none" stroke="url(#p-jeans)" stroke-width="33" stroke-linecap="round"></path>
-        <path d="M168 366 C172 414 176 468 174 510" fill="none" stroke="url(#p-jeans)" stroke-width="33" stroke-linecap="round"></path>
-        <path d="M150 372 C150 404 150 436 150 466" fill="none" stroke="#2c4672" stroke-width="1.8" opacity="0.6"></path>
-        <path d="M120 372 C124 382 132 388 142 388" fill="none" stroke="#2c4672" stroke-width="1.7" opacity="0.6"></path>
-        <path d="M180 372 C176 382 168 388 158 388" fill="none" stroke="#2c4672" stroke-width="1.7" opacity="0.6"></path>
-        <path d="M118 410 C124 415 132 415 140 411" fill="none" stroke="#2c4672" stroke-width="1.5" opacity="0.45"></path>
-        <path d="M160 411 C168 415 176 415 182 410" fill="none" stroke="#2c4672" stroke-width="1.5" opacity="0.45"></path>
-        <path d="M124 496 C130 500 138 500 144 496" fill="none" stroke="#2c4672" stroke-width="1.8" opacity="0.7"></path>
-        <path d="M156 496 C162 500 170 500 176 496" fill="none" stroke="#2c4672" stroke-width="1.8" opacity="0.7"></path>
-        <use href="#art-shoe-left"></use>
-        <use href="#art-shoe-right"></use>
-      </g>
-
-      <g id="art-torso">
-        <path d="M137 178 L163 178 L163 204 C156 211 144 211 137 204 Z"
-              fill="#f3c9a4" stroke="#2e2a2f" stroke-width="2.6" stroke-linejoin="round"></path>
-        <path d="M140 188 C146 192 154 192 160 188" fill="none" stroke="#d9a97f" stroke-width="2" opacity="0.7"></path>
-
-        <path d="M112 222 C124 207 137 201 150 201 C163 201 176 207 188 222 L200 300 C203 331 197 354 191 370 L109 370 C103 354 97 331 100 300 Z"
-              fill="url(#p-polo)" stroke="#2e2a2f" stroke-width="3.1" stroke-linejoin="round"></path>
-        <path d="M100 300 C99 330 104 352 110 370 L124 370 C118 344 116 320 118 296 Z"
-              fill="url(#p-hatch)" opacity="0.55"></path>
-        <path d="M200 300 C201 330 196 352 190 370 L176 370 C182 344 184 320 182 296 Z"
-              fill="url(#p-hatch)" opacity="0.55"></path>
-        <path d="M110 363 C130 368 170 368 190 363" fill="none" stroke="#2e2a2f" stroke-width="1.8" opacity="0.45"></path>
-
-        <path d="M113 223 C99 233 94 250 96 268 L112 282 L128 250 C122 238 118 230 113 223 Z"
-              fill="url(#p-polo)" stroke="#2e2a2f" stroke-width="2.8" stroke-linejoin="round"></path>
-        <path d="M187 223 C201 233 206 250 204 268 L188 282 L172 250 C178 238 182 230 187 223 Z"
-              fill="url(#p-polo)" stroke="#2e2a2f" stroke-width="2.8" stroke-linejoin="round"></path>
-        <path d="M100 264 C106 268 112 271 118 272" fill="none" stroke="#2e2a2f" stroke-width="1.6" opacity="0.5"></path>
-        <path d="M200 264 C194 268 188 271 182 272" fill="none" stroke="#2e2a2f" stroke-width="1.6" opacity="0.5"></path>
-
-        <path d="M133 203 L150 228 L167 203 C161 197 156 195 150 195 C144 195 139 197 133 203 Z"
-              fill="#fdf8ec" stroke="#2e2a2f" stroke-width="2.5" stroke-linejoin="round"></path>
-        <path d="M150 228 L150 296" fill="none" stroke="#2e2a2f" stroke-width="1.8"></path>
-        <circle cx="150" cy="242" r="3.4" fill="#7d8ba1" stroke="#2e2a2f" stroke-width="1.3"></circle>
-        <circle cx="150" cy="260" r="3.4" fill="#7d8ba1" stroke="#2e2a2f" stroke-width="1.3"></circle>
-      </g>
-
-      <g id="art-head">
-        <path d="M150 28 C112 26 86 56 88 102 C89 128 96 150 110 164 C105 146 104 130 108 114 C112 88 126 66 150 63 C174 66 188 88 192 114 C196 130 195 146 190 164 C204 150 211 128 212 102 C214 56 188 26 150 28 Z"
-              fill="url(#p-hair)" stroke="#2e2a2f" stroke-width="3" stroke-linejoin="round"></path>
-        <path d="M116 46 C118 32 128 28 133 40 C128 38 122 40 120 47 Z"
-              fill="url(#p-hair)" stroke="#2e2a2f" stroke-width="2.2" stroke-linejoin="round"></path>
-        <path d="M142 36 C146 24 158 23 163 34 C156 32 150 35 147 42 Z"
-              fill="url(#p-hair)" stroke="#2e2a2f" stroke-width="2.2" stroke-linejoin="round"></path>
-        <path d="M172 44 C178 32 190 34 190 46 C184 42 178 44 176 50 Z"
-              fill="url(#p-hair)" stroke="#2e2a2f" stroke-width="2.2" stroke-linejoin="round"></path>
-        <path d="M97 118 C89 112 82 120 84 131 C86 141 93 145 101 141 Z"
-              fill="#f3c9a4" stroke="#2e2a2f" stroke-width="2.6" stroke-linejoin="round"></path>
-        <path d="M203 118 C211 112 218 120 216 131 C214 141 207 145 199 141 Z"
-              fill="#f3c9a4" stroke="#2e2a2f" stroke-width="2.6" stroke-linejoin="round"></path>
-        <path d="M150 52 C183 51 203 77 204 114 C205 150 186 180 150 182 C114 180 95 150 96 114 C97 77 117 51 150 52 Z"
-              fill="#f3c9a4" stroke="#2e2a2f" stroke-width="3.1" stroke-linejoin="round"></path>
-        <path d="M100 112 C96 84 112 54 150 50 C188 48 204 82 202 112 L196 106 L198 114 L188 104 L182 112 L172 100 L164 110 L154 96 L146 110 L136 100 L128 112 L118 102 L110 112 L102 104 Z"
-              fill="url(#p-hair)" stroke="#2e2a2f" stroke-width="2.8" stroke-linejoin="round"></path>
-        <path d="M112 100 C118 88 128 78 140 73" fill="none" stroke="#6a4228" stroke-width="2" opacity="0.65" stroke-linecap="round"></path>
-        <path d="M178 96 C184 104 188 114 188 124" fill="none" stroke="#6a4228" stroke-width="2" opacity="0.6" stroke-linecap="round"></path>
-        <path d="M150 138 C147 148 144 153 140 156 C144 159 151 158 155 155" fill="none" stroke="#2e2a2f" stroke-width="2.2" stroke-linecap="round"></path>
-        <circle cx="145" cy="150" r="1.1" fill="#2e2a2f" opacity="0.55"></circle>
-        <circle cx="156" cy="149" r="1.1" fill="#2e2a2f" opacity="0.55"></circle>
-        <circle cx="151" cy="154" r="1" fill="#2e2a2f" opacity="0.55"></circle>
-      </g>
-
-      <g id="art-glasses">
-        <path d="M104 132 C96 129 91 133 89 140" fill="none" stroke="#1f1c23" stroke-width="3.4" stroke-linecap="round"></path>
-        <path d="M196 132 C204 129 209 133 211 140" fill="none" stroke="#1f1c23" stroke-width="3.4" stroke-linecap="round"></path>
-        <path d="M107 129 C124 121 176 121 193 129" fill="none" stroke="#1f1c23" stroke-width="4" stroke-linecap="round"></path>
-        <rect x="103" y="124" width="46" height="34" rx="12" fill="#263147" fill-opacity="0.76" stroke="#1f1c23" stroke-width="4.4"></rect>
-        <rect x="151" y="124" width="46" height="34" rx="12" fill="#263147" fill-opacity="0.76" stroke="#1f1c23" stroke-width="4.4"></rect>
-        <path d="M149 133 C150 130 151 130 152 133" fill="none" stroke="#1f1c23" stroke-width="4" stroke-linecap="round"></path>
-        <path d="M111 131 L127 151" fill="none" stroke="#a9c3e8" stroke-width="3.4" stroke-linecap="round" opacity="0.32"></path>
-        <path d="M159 131 L175 151" fill="none" stroke="#a9c3e8" stroke-width="3.4" stroke-linecap="round" opacity="0.32"></path>
-        <circle cx="188" cy="128" r="3.4" fill="#0c0c11" stroke="#454e62" stroke-width="1.6"></circle>
-        <circle cx="188" cy="128" r="1.1" fill="#93c5fd"></circle>
-        <circle cx="116" cy="128" r="8.5" fill="#22d3ee" opacity="0.35">
-          <animate attributeName="opacity" values="0.18;0.62;0.18" dur="2.2s" repeatCount="indefinite"></animate>
-          <animate attributeName="r" values="7.5;9.5;7.5" dur="2.2s" repeatCount="indefinite"></animate>
-        </circle>
-        <circle cx="116" cy="128" r="4.4" fill="#67e8f9"></circle>
-        <circle cx="116" cy="128" r="1.8" fill="#ffffff"></circle>
-      </g>
-
-      <!-- ================= ПОЗЫ АРТЕМИЯ ================= -->
-
-      <g id="art-board">
-        <ellipse cx="150" cy="582" rx="92" ry="12" fill="#2e2a2f" opacity="0.1"></ellipse>
-        <use href="#art-legs"></use>
-        <use href="#art-torso"></use>
-
-        <path d="M104 272 C98 296 96 318 98 338" fill="none" stroke="#2e2a2f" stroke-width="23" stroke-linecap="round"></path>
-        <path d="M104 272 C98 296 96 318 98 338" fill="none" stroke="#f3c9a4" stroke-width="17" stroke-linecap="round"></path>
-        <path d="M90 340 C84 344 84 354 90 359 C97 364 105 360 107 352 C109 344 101 337 94 339 Z"
-              fill="#f3c9a4" stroke="#2e2a2f" stroke-width="2.4" stroke-linejoin="round"></path>
-        <path d="M94 349 C98 351 102 351 105 348" fill="none" stroke="#2e2a2f" stroke-width="1.6" stroke-linecap="round"></path>
-
-        <path d="M196 272 C202 296 204 318 202 338" fill="none" stroke="#2e2a2f" stroke-width="23" stroke-linecap="round"></path>
-        <path d="M196 272 C202 296 204 318 202 338" fill="none" stroke="#f3c9a4" stroke-width="17" stroke-linecap="round"></path>
-        <path d="M192 334 C186 338 186 350 194 354 C202 358 211 352 211 344 C211 336 202 330 192 334 Z"
-              fill="#f3c9a4" stroke="#2e2a2f" stroke-width="2.4" stroke-linejoin="round"></path>
-        <g transform="rotate(16 206 344)">
-          <rect x="201" y="318" width="11" height="38" rx="4" fill="#fbf6e6" stroke="#2e2a2f" stroke-width="2.2"></rect>
-          <path d="M204 323 L204 350" stroke="#e3d9c4" stroke-width="2" stroke-linecap="round"></path>
-        </g>
-        <circle cx="118" cy="316" r="1.6" fill="#fffdf3" opacity="0.9"></circle>
-        <circle cx="126" cy="306" r="1.2" fill="#fffdf3" opacity="0.8"></circle>
-
-        <use href="#art-head"></use>
-
-        <path d="M112 122 C121 114 133 113 143 118" fill="none" stroke="#2e2a2f" stroke-width="4" stroke-linecap="round"></path>
-        <path d="M157 118 C167 113 179 114 188 122" fill="none" stroke="#2e2a2f" stroke-width="4" stroke-linecap="round"></path>
-        <ellipse cx="126" cy="138" rx="14.5" ry="10" fill="#fdfbf2" stroke="#2e2a2f" stroke-width="2.2"></ellipse>
-        <circle cx="122" cy="139" r="5.3" fill="#2e2a2f"></circle>
-        <circle cx="120.2" cy="137.1" r="1.5" fill="#ffffff"></circle>
-        <ellipse cx="174" cy="138" rx="14.5" ry="10" fill="#fdfbf2" stroke="#2e2a2f" stroke-width="2.2"></ellipse>
-        <circle cx="170" cy="139" r="5.3" fill="#2e2a2f"></circle>
-        <circle cx="168.2" cy="137.1" r="1.5" fill="#ffffff"></circle>
-        <path d="M136 169 C142 174 147 169 151 172 C155 169 160 174 165 168" fill="none" stroke="#2e2a2f" stroke-width="2.6" stroke-linecap="round"></path>
-        <use href="#art-glasses"></use>
-      </g>
-
-      <g id="art-blush">
-        <ellipse cx="150" cy="582" rx="92" ry="12" fill="#2e2a2f" opacity="0.1"></ellipse>
-        <use href="#art-legs"></use>
-        <use href="#art-torso"></use>
-
-        <path d="M104 272 C98 296 96 318 98 338" fill="none" stroke="#2e2a2f" stroke-width="23" stroke-linecap="round"></path>
-        <path d="M104 272 C98 296 96 318 98 338" fill="none" stroke="#f3c9a4" stroke-width="17" stroke-linecap="round"></path>
-        <path d="M90 340 C84 344 84 354 90 359 C97 364 105 360 107 352 C109 344 101 337 94 339 Z"
-              fill="#f3c9a4" stroke="#2e2a2f" stroke-width="2.4" stroke-linejoin="round"></path>
-
-        <path d="M188 230 C212 220 228 200 224 176" fill="none" stroke="#2e2a2f" stroke-width="27" stroke-linecap="round"></path>
-        <path d="M188 230 C212 220 228 200 224 176" fill="none" stroke="url(#p-polo)" stroke-width="21" stroke-linecap="round"></path>
-        <path d="M224 178 C216 150 204 118 192 86" fill="none" stroke="#2e2a2f" stroke-width="20" stroke-linecap="round"></path>
-        <path d="M224 178 C216 150 204 118 192 86" fill="none" stroke="#f3c9a4" stroke-width="15" stroke-linecap="round"></path>
-
-        <g transform="rotate(-5 150 128)">
-          <use href="#art-head"></use>
-          <path d="M112 124 C122 117 134 117 142 123" fill="none" stroke="#2e2a2f" stroke-width="3.6" stroke-linecap="round"></path>
-          <path d="M158 123 C166 117 178 117 188 124" fill="none" stroke="#2e2a2f" stroke-width="3.6" stroke-linecap="round"></path>
-          <path d="M114 138 C120 131 132 131 138 138" fill="none" stroke="#2e2a2f" stroke-width="2.9" stroke-linecap="round"></path>
-          <path d="M162 138 C168 131 180 131 186 138" fill="none" stroke="#2e2a2f" stroke-width="2.9" stroke-linecap="round"></path>
-          <ellipse cx="111" cy="156" rx="13" ry="8" fill="#ef9a8d" opacity="0.55"></ellipse>
-          <ellipse cx="189" cy="156" rx="13" ry="8" fill="#ef9a8d" opacity="0.55"></ellipse>
-          <path d="M136 170 C142 164 146 174 151 168 C156 162 160 173 165 167" fill="none" stroke="#2e2a2f" stroke-width="2.7" stroke-linecap="round"></path>
-          <use href="#art-glasses"></use>
-        </g>
-
-        <path d="M184 74 C178 78 178 88 185 93 C192 98 201 94 202 86 C203 78 192 70 184 74 Z"
-              fill="#f3c9a4" stroke="#2e2a2f" stroke-width="2.4" stroke-linejoin="round"></path>
-        <path d="M187 82 C191 84 196 84 199 81" fill="none" stroke="#2e2a2f" stroke-width="1.6" stroke-linecap="round"></path>
-        <path d="M186 90 C190 93 195 95 200 96" fill="none" stroke="#2e2a2f" stroke-width="1.6" stroke-linecap="round" opacity="0.75"></path>
-        <path d="M190 78 C194 81 197 85 198 90" fill="none" stroke="#2e2a2f" stroke-width="1.4" stroke-linecap="round" opacity="0.6"></path>
-        <path d="M194 76 C198 80 200 84 201 89" fill="none" stroke="#2e2a2f" stroke-width="1.4" stroke-linecap="round" opacity="0.45"></path>
-        <path d="M207 78 C213 82 218 86 220 92" fill="none" stroke="#2e2a2f" stroke-width="2" stroke-linecap="round" opacity="0.55"></path>
-        <path d="M200 70 C207 72 213 76 217 81" fill="none" stroke="#2e2a2f" stroke-width="1.8" stroke-linecap="round" opacity="0.4"></path>
-
-        <path d="M102 86 C95 95 91 102 96 109 C101 116 109 111 110 104 C111 97 107 92 102 86 Z"
-              fill="#a9deea" stroke="#2e2a2f" stroke-width="2" stroke-linejoin="round"></path>
-        <path d="M100 95 C101 99 103 102 106 103" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.8"></path>
-      </g>
-
-      <g id="art-wink">
-        <ellipse cx="150" cy="582" rx="92" ry="12" fill="#2e2a2f" opacity="0.1"></ellipse>
-        <use href="#art-legs"></use>
-        <use href="#art-torso"></use>
-
-        <path d="M112 232 C98 254 92 280 96 300 C100 316 112 322 122 314"
-              fill="none" stroke="#2e2a2f" stroke-width="23" stroke-linecap="round"></path>
-        <path d="M112 232 C98 254 92 280 96 300 C100 316 112 322 122 314"
-              fill="none" stroke="#f3c9a4" stroke-width="17" stroke-linecap="round"></path>
-        <path d="M116 306 C110 312 112 322 120 326 C128 330 136 324 136 316 C136 308 124 302 116 306 Z"
-              fill="#f3c9a4" stroke="#2e2a2f" stroke-width="2.4" stroke-linejoin="round"></path>
-        <path d="M120 316 C124 318 128 318 131 315" fill="none" stroke="#2e2a2f" stroke-width="1.5" stroke-linecap="round"></path>
-
-        <path d="M188 232 C208 222 218 206 216 188" fill="none" stroke="#2e2a2f" stroke-width="27" stroke-linecap="round"></path>
-        <path d="M188 232 C208 222 218 206 216 188" fill="none" stroke="url(#p-polo)" stroke-width="21" stroke-linecap="round"></path>
-        <path d="M216 190 C218 174 216 160 214 152" fill="none" stroke="#2e2a2f" stroke-width="20" stroke-linecap="round"></path>
-        <path d="M216 190 C218 174 216 160 214 152" fill="none" stroke="#f3c9a4" stroke-width="15" stroke-linecap="round"></path>
-        <path d="M196 148 C188 154 189 170 200 175 C210 179 222 171 222 160 C222 149 208 141 196 148 Z"
-              fill="#f3c9a4" stroke="#2e2a2f" stroke-width="2.6" stroke-linejoin="round"></path>
-        <path d="M206 146 C201 137 202 127 208 122 C215 117 223 121 223 130 C223 138 218 144 213 148"
-              fill="#f3c9a4" stroke="#2e2a2f" stroke-width="2.6" stroke-linejoin="round"></path>
-        <path d="M200 161 C206 164 213 164 219 160" fill="none" stroke="#2e2a2f" stroke-width="1.6" stroke-linecap="round"></path>
-
-        <g>
-          <circle cx="150" cy="-4" r="34" fill="#ffe28a" opacity="0.28"></circle>
-          <path d="M150 -30 L150 -21 M150 14 L150 23 M128 -7 L135 -3 M172 -7 L165 -3 M133 -24 L139 -17 M167 -24 L161 -17 M127 11 L135 5 M173 11 L165 5"
-                fill="none" stroke="#e0a327" stroke-width="2.6" stroke-linecap="round"></path>
-          <path d="M150 -18 C159 -18 165 -11 165 -3 C165 4 160 8 157 13 L143 13 C140 8 135 4 135 -3 C135 -11 141 -18 150 -18 Z"
-                fill="#ffe9a3" stroke="#2e2a2f" stroke-width="2.6" stroke-linejoin="round"></path>
-          <path d="M146 1 L150 -5 L154 1" fill="none" stroke="#2e2a2f" stroke-width="2" stroke-linecap="round"></path>
-          <rect x="143" y="13" width="14" height="10" rx="2.5" fill="#c9b37b" stroke="#2e2a2f" stroke-width="2"></rect>
-          <path d="M144 16 L156 16 M144 20 L156 20" stroke="#2e2a2f" stroke-width="1.4" opacity="0.6"></path>
-        </g>
-
-        <use href="#art-head"></use>
-
-        <path d="M112 118 C122 111 134 112 142 117" fill="none" stroke="#2e2a2f" stroke-width="4" stroke-linecap="round"></path>
-        <path d="M158 116 C168 112 178 114 186 121" fill="none" stroke="#2e2a2f" stroke-width="4" stroke-linecap="round"></path>
-        <ellipse cx="126" cy="138" rx="14.5" ry="10" fill="#fdfbf2" stroke="#2e2a2f" stroke-width="2.2"></ellipse>
-        <circle cx="126" cy="138" r="5.4" fill="#2e2a2f"></circle>
-        <circle cx="124.2" cy="136" r="1.6" fill="#ffffff"></circle>
-        <path d="M162 138 C168 131 180 131 186 138" fill="none" stroke="#2e2a2f" stroke-width="3.1" stroke-linecap="round"></path>
-        <path d="M128 164 C138 182 162 182 172 164 C158 173 142 173 128 164 Z"
-              fill="#e0796f" stroke="#2e2a2f" stroke-width="2.6" stroke-linejoin="round"></path>
-        <path d="M138 174 C146 178 156 178 163 173" fill="none" stroke="#f6c9c0" stroke-width="2.6" stroke-linecap="round"></path>
-        <ellipse cx="109" cy="158" rx="12" ry="7" fill="#ef9a8d" opacity="0.5"></ellipse>
-        <ellipse cx="191" cy="158" rx="12" ry="7" fill="#ef9a8d" opacity="0.5"></ellipse>
-        <use href="#art-glasses"></use>
-        <path d="M159 142 C166 134 180 134 187 142" fill="none" stroke="#8ff4ff" stroke-width="3.6" stroke-linecap="round"></path>
-        <path d="M160 145 L156 149 M186 145 L190 149" fill="none" stroke="#8ff4ff" stroke-width="2.4" stroke-linecap="round"></path>
-        <circle cx="173" cy="131" r="1.5" fill="#eaffff"></circle>
-
-        <g fill="none" stroke="#e8a52f" stroke-width="3" stroke-linecap="round">
-          <path d="M72 92 L72 104 M66 98 L78 98"></path>
-          <path d="M238 80 L238 92 M232 86 L244 86"></path>
-          <path d="M92 170 L92 178 M88 174 L96 174"></path>
-        </g>
-        <path d="M232 200 C240 196 246 198 250 204" fill="none" stroke="#d96c4f" stroke-width="2.6" stroke-linecap="round"></path>
-        <path d="M236 206 C242 204 246 206 249 210" fill="none" stroke="#d96c4f" stroke-width="2.2" stroke-linecap="round" opacity="0.7"></path>
-      </g>
-
-      <g id="art-walk">
-        <ellipse cx="150" cy="586" rx="96" ry="12" fill="#2e2a2f" opacity="0.09"></ellipse>
-
-        <path d="M134 368 C116 406 100 450 92 490" fill="none" stroke="#2e2a2f" stroke-width="40" stroke-linecap="round"></path>
-        <path d="M166 368 C184 406 198 450 204 486" fill="none" stroke="#2e2a2f" stroke-width="40" stroke-linecap="round"></path>
-        <path d="M134 368 C116 406 100 450 92 490" fill="none" stroke="url(#p-jeans)" stroke-width="33" stroke-linecap="round"></path>
-        <path d="M166 368 C184 406 198 450 204 486" fill="none" stroke="url(#p-jeans)" stroke-width="33" stroke-linecap="round"></path>
-        <path d="M150 372 C150 404 150 436 150 462" fill="none" stroke="#2c4672" stroke-width="1.8" opacity="0.6"></path>
-        <path d="M108 488 C114 492 122 492 128 488" fill="none" stroke="#2c4672" stroke-width="1.8" opacity="0.7"></path>
-        <path d="M188 484 C194 488 200 488 206 484" fill="none" stroke="#2c4672" stroke-width="1.8" opacity="0.7"></path>
-        <use href="#art-shoe-left" transform="translate(-34 -20)"></use>
-        <use href="#art-shoe-right" transform="translate(24 -22)"></use>
-
-        <use href="#art-torso"></use>
-
-        <path d="M108 240 C94 276 82 304 78 330" fill="none" stroke="#2e2a2f" stroke-width="23" stroke-linecap="round"></path>
-        <path d="M108 240 C94 276 82 304 78 330" fill="none" stroke="#f3c9a4" stroke-width="17" stroke-linecap="round"></path>
-        <path d="M64 328 C58 334 60 344 68 348 C76 352 84 346 84 338 C84 330 72 324 64 328 Z"
-              fill="#f3c9a4" stroke="#2e2a2f" stroke-width="2.4" stroke-linejoin="round"></path>
-
-        <path d="M192 240 C204 268 206 294 198 316" fill="none" stroke="#2e2a2f" stroke-width="23" stroke-linecap="round"></path>
-        <path d="M192 240 C204 268 206 294 198 316" fill="none" stroke="#f3c9a4" stroke-width="17" stroke-linecap="round"></path>
-        <path d="M184 320 C178 324 179 336 186 340 C194 344 202 338 202 330 C202 322 192 316 184 320 Z"
-              fill="#f3c9a4" stroke="#2e2a2f" stroke-width="2.4" stroke-linejoin="round"></path>
-        <g transform="rotate(-28 194 326)">
-          <rect x="189" y="300" width="11" height="38" rx="4" fill="#fbf6e6" stroke="#2e2a2f" stroke-width="2.2"></rect>
-        </g>
-
-        <use href="#art-head"></use>
-
-        <path d="M112 122 C121 114 133 113 143 118" fill="none" stroke="#2e2a2f" stroke-width="4" stroke-linecap="round"></path>
-        <path d="M157 118 C167 113 179 114 188 122" fill="none" stroke="#2e2a2f" stroke-width="4" stroke-linecap="round"></path>
-        <ellipse cx="126" cy="138" rx="14.5" ry="10" fill="#fdfbf2" stroke="#2e2a2f" stroke-width="2.2"></ellipse>
-        <circle cx="128" cy="138" r="5.3" fill="#2e2a2f"></circle>
-        <circle cx="126.8" cy="136.1" r="1.5" fill="#ffffff"></circle>
-        <ellipse cx="174" cy="138" rx="14.5" ry="10" fill="#fdfbf2" stroke="#2e2a2f" stroke-width="2.2"></ellipse>
-        <circle cx="176" cy="138" r="5.3" fill="#2e2a2f"></circle>
-        <circle cx="174.8" cy="136.1" r="1.5" fill="#ffffff"></circle>
-        <path d="M137 169 C144 175 156 175 163 169" fill="none" stroke="#2e2a2f" stroke-width="2.7" stroke-linecap="round"></path>
-        <use href="#art-glasses"></use>
-
-        <path d="M58 520 C48 518 40 520 34 526" fill="none" stroke="#2e2a2f" stroke-width="2.4" stroke-linecap="round" opacity="0.55"></path>
-        <path d="M62 534 C54 533 48 535 42 540" fill="none" stroke="#2e2a2f" stroke-width="2.2" stroke-linecap="round" opacity="0.4"></path>
-        <path d="M228 512 C238 510 246 512 252 518" fill="none" stroke="#2e2a2f" stroke-width="2.4" stroke-linecap="round" opacity="0.45"></path>
-      </g>
-
-      <!-- ================= ОБЩИЕ ЧАСТИ НАТАЛЬИ ЛЕОНИДОВНЫ ================= -->
-
-      <g id="nat-shoe-left">
-        <path d="M112 506 C102 508 94 518 96 529 C98 539 114 541 130 538 L140 530 L136 506 Z"
-              fill="#8a5638" stroke="#2e2a2f" stroke-width="3" stroke-linejoin="round"></path>
-        <path d="M98 536 L108 536 L108 546 L98 546 Z" fill="#6f4229" stroke="#2e2a2f" stroke-width="2"></path>
-        <path d="M100 520 C110 518 120 520 127 525" fill="none" stroke="#2e2a2f" stroke-width="1.8" opacity="0.6" stroke-linecap="round"></path>
-      </g>
-
-      <g id="nat-shoe-right">
-        <path d="M188 506 C198 508 206 518 204 529 C202 539 186 541 170 538 L160 530 L164 506 Z"
-              fill="#8a5638" stroke="#2e2a2f" stroke-width="3" stroke-linejoin="round"></path>
-        <path d="M202 536 L192 536 L192 546 L202 546 Z" fill="#6f4229" stroke="#2e2a2f" stroke-width="2"></path>
-        <path d="M200 520 C190 518 180 520 173 525" fill="none" stroke="#2e2a2f" stroke-width="1.8" opacity="0.6" stroke-linecap="round"></path>
-      </g>
-
-      <g id="nat-legs">
-        <path d="M132 356 C128 404 126 456 128 504" fill="none" stroke="#2e2a2f" stroke-width="38" stroke-linecap="round"></path>
-        <path d="M168 356 C172 404 174 456 172 504" fill="none" stroke="#2e2a2f" stroke-width="38" stroke-linecap="round"></path>
-        <path d="M132 356 C128 404 126 456 128 504" fill="none" stroke="url(#p-navy)" stroke-width="31" stroke-linecap="round"></path>
-        <path d="M168 356 C172 404 174 456 172 504" fill="none" stroke="url(#p-navy)" stroke-width="31" stroke-linecap="round"></path>
-        <path d="M130 420 C134 424 140 424 145 420" fill="none" stroke="#24374f" stroke-width="1.7" opacity="0.55"></path>
-        <path d="M170 420 C166 424 160 424 155 420" fill="none" stroke="#24374f" stroke-width="1.7" opacity="0.55"></path>
-        <use href="#nat-shoe-left"></use>
-        <use href="#nat-shoe-right"></use>
-      </g>
-
-      <g id="nat-torso">
-        <path d="M134 170 L166 170 L166 202 C158 209 142 209 134 202 Z"
-              fill="#f2c6a0" stroke="#2e2a2f" stroke-width="2.6" stroke-linejoin="round"></path>
-        <path d="M140 182 C146 186 154 186 160 182" fill="none" stroke="#d9a97f" stroke-width="2" opacity="0.7"></path>
-        <path d="M138 195 C144 203 156 203 162 195" fill="none" stroke="#c9962e" stroke-width="2.2" stroke-linecap="round"></path>
-        <circle cx="150" cy="203" r="2.7" fill="#e8d18e" stroke="#2e2a2f" stroke-width="1.2"></circle>
-
-        <path d="M132 204 L168 204 L184 364 L116 364 Z"
-              fill="url(#p-white-blouse)" stroke="#2e2a2f" stroke-width="2.4" stroke-linejoin="round"></path>
-        <path d="M134 204 L150 228 L166 204 L158 196 L150 203 L142 196 Z"
-              fill="#fdf8ec" stroke="#2e2a2f" stroke-width="2.4" stroke-linejoin="round"></path>
-        <path d="M138 300 C144 306 156 306 162 300" fill="none" stroke="#d8cebb" stroke-width="1.8" opacity="0.7"></path>
-
-        <path d="M104 220 C112 208 124 203 134 201 L142 228 C130 250 122 280 121 310 L118 366 L96 360 C91 330 95 268 104 220 Z"
-              fill="url(#p-cyan)" stroke="#2e2a2f" stroke-width="3" stroke-linejoin="round"></path>
-        <path d="M196 220 C188 208 176 203 166 201 L158 228 C170 250 178 280 179 310 L182 366 L204 360 C209 330 205 268 196 220 Z"
-              fill="url(#p-cyan)" stroke="#2e2a2f" stroke-width="3" stroke-linejoin="round"></path>
-        <path d="M134 201 L148 234 L126 264 L119 226 Z"
-              fill="#237f95" stroke="#2e2a2f" stroke-width="2.4" stroke-linejoin="round"></path>
-        <path d="M166 201 L152 234 L174 264 L181 226 Z"
-              fill="#237f95" stroke="#2e2a2f" stroke-width="2.4" stroke-linejoin="round"></path>
-
-        <path d="M101 300 C99 330 104 348 112 360" fill="none" stroke="#1d6c7e" stroke-width="1.8" opacity="0.55"></path>
-        <path d="M199 300 C201 330 196 348 188 360" fill="none" stroke="#1d6c7e" stroke-width="1.8" opacity="0.55"></path>
-        <path d="M116 314 C122 318 128 318 134 315" fill="none" stroke="#2e2a2f" stroke-width="1.7" opacity="0.45"></path>
-        <path d="M184 314 C178 318 172 318 166 315" fill="none" stroke="#2e2a2f" stroke-width="1.7" opacity="0.45"></path>
-        <path d="M120 352 C138 358 162 358 180 352" fill="none" stroke="#1d6c7e" stroke-width="1.8" opacity="0.55"></path>
-
-        <circle cx="177" cy="252" r="7.5" fill="#e8b23a" stroke="#2e2a2f" stroke-width="2.2"></circle>
-        <circle cx="177" cy="252" r="2.8" fill="#d96c4f" stroke="#2e2a2f" stroke-width="1.1"></circle>
-      </g>
-
-      <g id="nat-head">
-        <path d="M150 24 C108 22 82 54 84 100 C85 128 94 150 110 166 C104 146 104 126 108 108 C112 82 128 60 150 56 C172 60 188 82 192 108 C196 126 196 146 190 166 C206 150 215 128 216 100 C218 54 192 22 150 24 Z"
-              fill="url(#p-hair-teacher)" stroke="#2e2a2f" stroke-width="3" stroke-linejoin="round"></path>
-        <path d="M98 118 C90 112 84 120 86 131 C88 141 95 145 103 141 Z"
-              fill="#f2c6a0" stroke="#2e2a2f" stroke-width="2.6" stroke-linejoin="round"></path>
-        <path d="M202 118 C210 112 216 120 214 131 C212 141 205 145 197 141 Z"
-              fill="#f2c6a0" stroke="#2e2a2f" stroke-width="2.6" stroke-linejoin="round"></path>
-        <circle cx="92" cy="145" r="4.6" fill="#e8b23a" stroke="#2e2a2f" stroke-width="1.8"></circle>
-        <circle cx="208" cy="145" r="4.6" fill="#e8b23a" stroke="#2e2a2f" stroke-width="1.8"></circle>
-        <path d="M150 50 C184 50 203 74 204 110 C205 142 197 162 183 172 C171 181 129 181 117 172 C103 162 95 142 96 110 C97 74 116 50 150 50 Z"
-              fill="#f2c6a0" stroke="#2e2a2f" stroke-width="3.1" stroke-linejoin="round"></path>
-        <path d="M110 150 C114 158 120 162 126 162" fill="none" stroke="#e3ae85" stroke-width="2" opacity="0.55" stroke-linecap="round"></path>
-        <path d="M190 150 C186 158 180 162 174 162" fill="none" stroke="#e3ae85" stroke-width="2" opacity="0.55" stroke-linecap="round"></path>
-        <path d="M136 174 C144 180 156 180 164 174" fill="none" stroke="#d9a97f" stroke-width="2" opacity="0.5" stroke-linecap="round"></path>
-        <path d="M100 106 C104 82 118 60 140 50 C144 66 148 78 152 90 C164 78 178 70 194 68 C197 84 190 98 178 106 C164 116 138 116 122 112 C110 108 102 110 100 106 Z"
-              fill="url(#p-hair-teacher)" stroke="#2e2a2f" stroke-width="2.8" stroke-linejoin="round"></path>
-        <path d="M112 92 C120 76 132 66 146 60" fill="none" stroke="#f3e3b5" stroke-width="2.4" opacity="0.8" stroke-linecap="round"></path>
-        <path d="M180 78 C188 86 192 96 192 106" fill="none" stroke="#f3e3b5" stroke-width="2.2" opacity="0.6" stroke-linecap="round"></path>
-        <path d="M124 62 C136 56 150 56 160 60" fill="none" stroke="#b69657" stroke-width="1.8" opacity="0.5" stroke-linecap="round"></path>
-        <rect x="102" y="64" width="16" height="7" rx="3.5" fill="#e8b23a" stroke="#2e2a2f" stroke-width="1.8" transform="rotate(-16 110 67)"></rect>
-        <path d="M150 132 C147 142 144 147 140 150 C144 153 151 152 155 149" fill="none" stroke="#2e2a2f" stroke-width="2.2" stroke-linecap="round"></path>
-      </g>
-
-      <!-- ================= ПОЗЫ НАТАЛЬИ ЛЕОНИДОВНЫ ================= -->
-
-      <g id="nat-call">
-        <ellipse cx="150" cy="556" rx="88" ry="12" fill="#2e2a2f" opacity="0.1"></ellipse>
-        <use href="#nat-legs"></use>
-        <use href="#nat-torso"></use>
-
-        <path d="M116 228 C100 238 86 248 70 250" fill="none" stroke="#2e2a2f" stroke-width="34" stroke-linecap="round"></path>
-        <path d="M116 228 C100 238 86 248 70 250" fill="none" stroke="url(#p-cyan)" stroke-width="27" stroke-linecap="round"></path>
-        <path d="M70 250 C62 250 56 246 50 244" fill="none" stroke="#2e2a2f" stroke-width="20" stroke-linecap="round"></path>
-        <path d="M70 250 C62 250 56 246 50 244" fill="none" stroke="#f2c6a0" stroke-width="15" stroke-linecap="round"></path>
-        <path d="M54 240 C46 238 40 242 41 249 C42 256 50 259 56 255 C61 251 60 243 54 240 Z"
-              fill="#f2c6a0" stroke="#2e2a2f" stroke-width="2.3" stroke-linejoin="round"></path>
-        <path d="M44 240 L36 236 M44 246 L35 245 M46 252 L38 255" fill="none" stroke="#2e2a2f" stroke-width="2.1" stroke-linecap="round"></path>
-
-        <path d="M184 228 C198 254 204 282 204 312" fill="none" stroke="#2e2a2f" stroke-width="34" stroke-linecap="round"></path>
-        <path d="M184 228 C198 254 204 282 204 312" fill="none" stroke="url(#p-cyan)" stroke-width="27" stroke-linecap="round"></path>
-        <path d="M204 312 C204 320 204 326 204 332" fill="none" stroke="#2e2a2f" stroke-width="20" stroke-linecap="round"></path>
-        <path d="M204 312 C204 320 204 326 204 332" fill="none" stroke="#f2c6a0" stroke-width="15" stroke-linecap="round"></path>
-        <path d="M196 328 C190 332 191 344 198 348 C206 352 214 346 214 338 C214 330 204 324 196 328 Z"
-              fill="#f2c6a0" stroke="#2e2a2f" stroke-width="2.3" stroke-linejoin="round"></path>
-        <path d="M210 330 L236 474" fill="none" stroke="#2e2a2f" stroke-width="8" stroke-linecap="round"></path>
-        <path d="M210 330 L236 474" fill="none" stroke="#d9ad76" stroke-width="4" stroke-linecap="round"></path>
-        <path d="M232 462 L238 478" stroke="#2e2a2f" stroke-width="6" stroke-linecap="round"></path>
-
-        <use href="#nat-head"></use>
-
-        <path d="M108 114 C118 106 132 106 142 112" fill="none" stroke="#2e2a2f" stroke-width="3.8" stroke-linecap="round"></path>
-        <path d="M158 112 C168 106 182 106 192 114" fill="none" stroke="#2e2a2f" stroke-width="3.8" stroke-linecap="round"></path>
-        <ellipse cx="126" cy="132" rx="12" ry="9" fill="#fdfbf2" stroke="#2e2a2f" stroke-width="2.2"></ellipse>
-        <circle cx="123" cy="133" r="4.4" fill="#2e2a2f"></circle>
-        <circle cx="121.7" cy="131.6" r="1.3" fill="#ffffff"></circle>
-        <ellipse cx="174" cy="132" rx="12" ry="9" fill="#fdfbf2" stroke="#2e2a2f" stroke-width="2.2"></ellipse>
-        <circle cx="171" cy="133" r="4.4" fill="#2e2a2f"></circle>
-        <circle cx="169.7" cy="131.6" r="1.3" fill="#ffffff"></circle>
-
-        <g fill="none" stroke="#6b4f2f" stroke-width="2.8" stroke-linecap="round">
-          <rect x="110" y="123" width="32" height="24" rx="9" fill="#d9f0ec" fill-opacity="0.15"></rect>
-          <rect x="158" y="123" width="32" height="24" rx="9" fill="#d9f0ec" fill-opacity="0.15"></rect>
-          <path d="M142 132 C145 129 149 129 152 132"></path>
-          <path d="M110 129 C102 127 98 131 96 137"></path>
-          <path d="M190 129 C198 127 202 131 204 137"></path>
-        </g>
-
-        <path d="M135 161 C143 178 159 178 166 161 C156 168 145 168 135 161 Z"
-              fill="#8f3f38" stroke="#2e2a2f" stroke-width="2.5" stroke-linejoin="round"></path>
-        <path d="M139 164 C147 169 156 169 162 164" fill="#fdf8ec" stroke="#2e2a2f" stroke-width="1.4"></path>
-        <path d="M148 174 C151 170 154 170 157 173" fill="#d97a6c" stroke="#2e2a2f" stroke-width="1.4" stroke-linejoin="round"></path>
-        <path d="M100 150 C95 152 93 156 95 160 M201 151 C206 153 208 157 206 161" fill="none" stroke="#2e2a2f" stroke-width="1.8" stroke-linecap="round" opacity="0.5"></path>
-        <path d="M70 214 C60 210 52 212 46 218" fill="none" stroke="#2e2a2f" stroke-width="2.4" stroke-linecap="round" opacity="0.55"></path>
-        <path d="M74 226 C66 224 60 226 55 230" fill="none" stroke="#2e2a2f" stroke-width="2.2" stroke-linecap="round" opacity="0.4"></path>
-      </g>
-
-      <g id="nat-stern">
-        <ellipse cx="150" cy="556" rx="88" ry="12" fill="#2e2a2f" opacity="0.1"></ellipse>
-        <use href="#nat-legs"></use>
-        <use href="#nat-torso"></use>
-
-        <path d="M116 228 C100 250 88 274 94 292"
-              fill="none" stroke="#2e2a2f" stroke-width="34" stroke-linecap="round"></path>
-        <path d="M116 228 C100 250 88 274 94 292"
-              fill="none" stroke="url(#p-cyan)" stroke-width="27" stroke-linecap="round"></path>
-        <path d="M94 292 C102 308 116 318 128 318" fill="none" stroke="#2e2a2f" stroke-width="20" stroke-linecap="round"></path>
-        <path d="M94 292 C102 308 116 318 128 318" fill="none" stroke="#f2c6a0" stroke-width="15" stroke-linecap="round"></path>
-        <path d="M122 306 C116 312 118 322 126 326 C134 330 142 324 142 316 C142 308 130 302 122 306 Z"
-              fill="#f2c6a0" stroke="#2e2a2f" stroke-width="2.2" stroke-linejoin="round"></path>
-        <path d="M126 316 C130 318 134 318 137 315" fill="none" stroke="#2e2a2f" stroke-width="1.4" stroke-linecap="round"></path>
-
-        <path d="M184 228 C202 242 212 260 210 280" fill="none" stroke="#2e2a2f" stroke-width="34" stroke-linecap="round"></path>
-        <path d="M184 228 C202 242 212 260 210 280" fill="none" stroke="url(#p-cyan)" stroke-width="27" stroke-linecap="round"></path>
-        <path d="M210 280 C210 292 208 302 206 310" fill="none" stroke="#2e2a2f" stroke-width="20" stroke-linecap="round"></path>
-        <path d="M210 280 C210 292 208 302 206 310" fill="none" stroke="#f2c6a0" stroke-width="15" stroke-linecap="round"></path>
-        <path d="M198 306 C192 310 193 322 200 326 C208 330 216 324 216 316 C216 308 206 302 198 306 Z"
-              fill="#f2c6a0" stroke="#2e2a2f" stroke-width="2.3" stroke-linejoin="round"></path>
-        <path d="M210 306 L232 166" fill="none" stroke="#2e2a2f" stroke-width="8" stroke-linecap="round"></path>
-        <path d="M210 306 L232 166" fill="none" stroke="#d9ad76" stroke-width="4" stroke-linecap="round"></path>
-        <path d="M227 178 L235 158" stroke="#2e2a2f" stroke-width="6" stroke-linecap="round"></path>
-
-        <use href="#nat-head"></use>
-
-        <path d="M108 116 C118 122 132 124 142 120" fill="none" stroke="#2e2a2f" stroke-width="4" stroke-linecap="round"></path>
-        <path d="M158 120 C168 124 182 122 192 116" fill="none" stroke="#2e2a2f" stroke-width="4" stroke-linecap="round"></path>
-        <path d="M106 114 C112 108 118 106 124 107" fill="none" stroke="#2e2a2f" stroke-width="2" stroke-linecap="round" opacity="0.5"></path>
-        <path d="M176 107 C182 106 188 108 194 114" fill="none" stroke="#2e2a2f" stroke-width="2" stroke-linecap="round" opacity="0.5"></path>
-        <ellipse cx="126" cy="134" rx="12" ry="7" fill="#fdfbf2" stroke="#2e2a2f" stroke-width="2.2"></ellipse>
-        <circle cx="124" cy="134" r="4" fill="#2e2a2f"></circle>
-        <ellipse cx="174" cy="134" rx="12" ry="7" fill="#fdfbf2" stroke="#2e2a2f" stroke-width="2.2"></ellipse>
-        <circle cx="172" cy="134" r="4" fill="#2e2a2f"></circle>
-        <path d="M112 128 C120 125 132 125 140 128" fill="none" stroke="#2e2a2f" stroke-width="3.2" stroke-linecap="round"></path>
-        <path d="M160 128 C168 125 180 125 188 128" fill="none" stroke="#2e2a2f" stroke-width="3.2" stroke-linecap="round"></path>
-        <path d="M144 118 L144 126 M156 118 L156 126" stroke="#2e2a2f" stroke-width="2" stroke-linecap="round" opacity="0.65"></path>
-
-        <g fill="none" stroke="#6b4f2f" stroke-width="2.8" stroke-linecap="round">
-          <rect x="110" y="125" width="32" height="24" rx="9" fill="#d9f0ec" fill-opacity="0.15"></rect>
-          <rect x="158" y="125" width="32" height="24" rx="9" fill="#d9f0ec" fill-opacity="0.15"></rect>
-          <path d="M142 134 C145 131 149 131 152 134"></path>
-          <path d="M110 131 C102 129 98 133 96 139"></path>
-          <path d="M190 131 C198 129 202 133 204 139"></path>
-        </g>
-
-        <path d="M136 166 C144 162 156 162 164 166" fill="none" stroke="#2e2a2f" stroke-width="2.8" stroke-linecap="round"></path>
-        <path d="M160 172 C156 174 152 174 148 172" fill="none" stroke="#2e2a2f" stroke-width="2" stroke-linecap="round" opacity="0.55"></path>
-        <path d="M98 158 C94 162 94 166 97 169 M202 158 C206 162 206 166 203 169" fill="none" stroke="#2e2a2f" stroke-width="1.6" stroke-linecap="round" opacity="0.45"></path>
-      </g>
-
-      <g id="nat-smile">
-        <ellipse cx="150" cy="556" rx="88" ry="12" fill="#2e2a2f" opacity="0.1"></ellipse>
-        <use href="#nat-legs"></use>
-        <use href="#nat-torso"></use>
-
-        <path d="M116 228 C106 258 102 286 102 316" fill="none" stroke="#2e2a2f" stroke-width="34" stroke-linecap="round"></path>
-        <path d="M116 228 C106 258 102 286 102 316" fill="none" stroke="url(#p-cyan)" stroke-width="27" stroke-linecap="round"></path>
-        <path d="M102 316 C102 324 102 330 102 334" fill="none" stroke="#2e2a2f" stroke-width="20" stroke-linecap="round"></path>
-        <path d="M102 316 C102 324 102 330 102 334" fill="none" stroke="#f2c6a0" stroke-width="15" stroke-linecap="round"></path>
-        <path d="M94 330 C88 334 89 346 96 350 C104 354 112 348 112 340 C112 332 102 326 94 330 Z"
-              fill="#f2c6a0" stroke="#2e2a2f" stroke-width="2.3" stroke-linejoin="round"></path>
-        <g transform="rotate(-18 102 338)">
-          <rect x="97" y="314" width="10" height="34" rx="4" fill="#fbf6e6" stroke="#2e2a2f" stroke-width="2.1"></rect>
-        </g>
-
-        <path d="M184 228 C194 256 198 284 198 312" fill="none" stroke="#2e2a2f" stroke-width="34" stroke-linecap="round"></path>
-        <path d="M184 228 C194 256 198 284 198 312" fill="none" stroke="url(#p-cyan)" stroke-width="27" stroke-linecap="round"></path>
-        <path d="M198 312 C198 320 198 326 198 332" fill="none" stroke="#2e2a2f" stroke-width="20" stroke-linecap="round"></path>
-        <path d="M198 312 C198 320 198 326 198 332" fill="none" stroke="#f2c6a0" stroke-width="15" stroke-linecap="round"></path>
-        <path d="M190 328 C184 332 185 344 192 348 C200 352 208 346 208 338 C208 330 198 324 190 328 Z"
-              fill="#f2c6a0" stroke="#2e2a2f" stroke-width="2.3" stroke-linejoin="round"></path>
-        <path d="M204 330 L222 470" fill="none" stroke="#2e2a2f" stroke-width="8" stroke-linecap="round"></path>
-        <path d="M204 330 L222 470" fill="none" stroke="#d9ad76" stroke-width="4" stroke-linecap="round"></path>
-
-        <use href="#nat-head"></use>
-
-        <path d="M106 112 C116 104 132 104 142 110" fill="none" stroke="#2e2a2f" stroke-width="3.6" stroke-linecap="round"></path>
-        <path d="M158 110 C168 104 184 104 194 112" fill="none" stroke="#2e2a2f" stroke-width="3.6" stroke-linecap="round"></path>
-        <ellipse cx="126" cy="132" rx="12" ry="9" fill="#fdfbf2" stroke="#2e2a2f" stroke-width="2.2"></ellipse>
-        <circle cx="126" cy="133" r="4.4" fill="#2e2a2f"></circle>
-        <circle cx="124.7" cy="131.6" r="1.3" fill="#ffffff"></circle>
-        <ellipse cx="174" cy="132" rx="12" ry="9" fill="#fdfbf2" stroke="#2e2a2f" stroke-width="2.2"></ellipse>
-        <circle cx="174" cy="133" r="4.4" fill="#2e2a2f"></circle>
-        <circle cx="172.7" cy="131.6" r="1.3" fill="#ffffff"></circle>
-        <path d="M112 144 C118 149 124 150 130 147" fill="none" stroke="#2e2a2f" stroke-width="1.7" stroke-linecap="round" opacity="0.5"></path>
-        <path d="M188 144 C182 149 176 150 170 147" fill="none" stroke="#2e2a2f" stroke-width="1.7" stroke-linecap="round" opacity="0.5"></path>
-
-        <g fill="none" stroke="#6b4f2f" stroke-width="2.8" stroke-linecap="round">
-          <rect x="110" y="123" width="32" height="24" rx="9" fill="#d9f0ec" fill-opacity="0.15"></rect>
-          <rect x="158" y="123" width="32" height="24" rx="9" fill="#d9f0ec" fill-opacity="0.15"></rect>
-          <path d="M142 132 C145 129 149 129 152 132"></path>
-          <path d="M110 129 C102 127 98 131 96 137"></path>
-          <path d="M190 129 C198 127 202 131 204 137"></path>
-        </g>
-
-        <path d="M132 159 C142 173 158 173 168 159" fill="none" stroke="#2e2a2f" stroke-width="2.8" stroke-linecap="round"></path>
-        <path d="M141 166 C146 169 154 169 159 166" fill="none" stroke="#b9554a" stroke-width="2" stroke-linecap="round" opacity="0.6"></path>
-        <path d="M124 156 C120 160 120 164 123 167 M176 156 C180 160 180 164 177 167" fill="none" stroke="#2e2a2f" stroke-width="1.7" stroke-linecap="round" opacity="0.45"></path>
-        <ellipse cx="106" cy="152" rx="11" ry="6" fill="#ef9a8d" opacity="0.5"></ellipse>
-        <ellipse cx="194" cy="152" rx="11" ry="6" fill="#ef9a8d" opacity="0.5"></ellipse>
-
-        <g fill="none" stroke="#e8a52f" stroke-width="2.6" stroke-linecap="round">
-          <path d="M72 84 L72 94 M67 89 L77 89"></path>
-          <path d="M230 104 L230 112 M226 108 L234 108"></path>
-        </g>
-        <path d="M196 92 C204 88 210 90 214 96" fill="none" stroke="#2f8f7a" stroke-width="2.4" stroke-linecap="round" opacity="0.7"></path>
-      </g>
-
-      <!-- стол и стул для палитры -->
-      <g id="furniture">
-        <path d="M20 92 L190 84 L196 106 L26 114 Z" fill="url(#p-wood)" stroke="#2e2a2f" stroke-width="3" stroke-linejoin="round"></path>
-        <path d="M34 112 L40 170 M168 104 L174 162" fill="none" stroke="#2e2a2f" stroke-width="5" stroke-linecap="round"></path>
-        <path d="M34 112 L40 170 M168 104 L174 162" fill="none" stroke="#b9844f" stroke-width="2.4" stroke-linecap="round"></path>
-        <path d="M46 172 C70 176 140 170 164 164" fill="none" stroke="#2e2a2f" stroke-width="3" stroke-linecap="round"></path>
-        <path d="M210 60 C210 42 226 30 246 30 C266 30 282 42 282 60 L282 124 L210 124 Z"
-              fill="url(#p-blue)" stroke="#2e2a2f" stroke-width="3" stroke-linejoin="round"></path>
-        <path d="M214 118 L214 176 M278 118 L278 176" fill="none" stroke="#2e2a2f" stroke-width="4" stroke-linecap="round"></path>
-        <path d="M214 146 C214 136 226 130 246 130 C266 130 278 136 278 146 L278 160 L214 160 Z"
-              fill="#3f6fa8" stroke="#2e2a2f" stroke-width="3" stroke-linejoin="round"></path>
-      </g>
-    </defs>
-  </svg>
-
-  <canvas id="confetti" aria-hidden="true"></canvas>
-
-  <!-- фон: градиентные пятна, парящие буквы, шум -->
-  <div class="bg" aria-hidden="true">
-    <span class="blob blob-1"></span>
-    <span class="blob blob-2"></span>
-    <span class="blob blob-3"></span>
-    <div class="letters" id="letters"></div>
-    <div class="vignette"></div>
-  </div>
-
-  <div class="progress" id="progress" role="progressbar" aria-label="Прогресс презентации"
-       aria-valuemin="0" aria-valuemax="100" aria-valuenow="17">
-    <div class="progress-fill" id="progressBar"></div>
-  </div>
-
-  <header class="topbar">
-    <div class="brand"><span class="brand-dot" aria-hidden="true"></span>рус · сленг</div>
-    <div class="counter" aria-hidden="true">
-      <span class="counter-now" id="counterNow">01</span>
-      <span class="counter-sep">/</span>
-      <span id="counterTotal">06</span>
+<canvas id="dust" aria-hidden="true"></canvas>
+
+<header class="topbar">
+    <div class="brand">«Пророк» · старославянизмы</div>
+    <div class="top-actions">
+        <button class="icon-btn" id="fsBtn" type="button" aria-label="Полный экран" title="Полный экран">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>
+            </svg>
+        </button>
+        <button class="icon-btn" id="menuBtn" type="button" aria-haspopup="dialog">☰ Слайды</button>
     </div>
-  </header>
+    <div class="progress-track"><div class="progress-fill"></div></div>
+</header>
 
-  <main class="stage" id="stage">
+<main class="deck" id="deck">
 
-    <!-- ================= 1. ТИТУЛЬНЫЙ ================= -->
-    <section class="slide slide-hero active" aria-label="Титульный слайд">
-      <div class="slide-inner hero-inner">
-        <span class="eyebrow reveal" style="--d:0">интерактивная презентация · 6 слайдов</span>
+    <!-- ===== 1. Титул ===== -->
+    <section class="slide active" data-name="Титульный слайд" aria-label="Титульный слайд">
+        <div class="wrap">
+            <div class="title-frame">
+                <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
 
-        <h1 class="hero-title">
-          <span class="line reveal" style="--d:1">
-            <span class="grad-text">Сленг</span> <span class="vs">vs</span>
-          </span>
-          <span class="line reveal" style="--d:2">
-            <span class="grad-text grad-alt">литературный русский</span>
-          </span>
-        </h1>
+                <p class="kicker fade-up">Проект по литературе · 9 класс</p>
+                <h1 class="fade-up" style="--d:.08s">
+                    Старославянизмы<br>
+                    <span class="gold">в стихотворении<br>А.&nbsp;С.&nbsp;Пушкина</span><br>
+                    «Пророк»
+                </h1>
 
-        <p class="lead reveal" style="--d:3">
-          Сленг делает речь быстрой и своей, а литературный язык помогает быть понятым.
-          Пройди словарь, переводчик диалогов и квест — и спаси Артемия на защите проекта.
-        </p>
+                <div class="orn fade-up" style="--d:.16s"><span>✦ ✦ ✦</span></div>
 
-        <p class="author reveal" style="--d:4">Подготовил: <strong>Артемий Джалилов</strong></p>
+                <p class="lead fade-up" style="--d:.22s">
+                    Как язык древних книг превращает обычный стих<br>
+                    в пророчество
+                </p>
 
-        <div class="cta-row reveal" style="--d:5">
-          <button class="btn btn-primary btn-lg" type="button" data-go="next">
-            Старт <span class="arrow" aria-hidden="true">→</span>
-          </button>
+                <p class="author-line fade-up" style="--d:.3s">
+                    Выполнил: <strong>Джалилов Артемий, 9А класс</strong>
+                </p>
+
+                <button class="btn primary fade-up" style="--d:.38s" type="button" data-go="1">
+                    Начать презентацию <span aria-hidden="true">→</span>
+                </button>
+
+                <p class="hint fade-up" style="--d:.46s">
+                    листайте стрелками, свайпом или через меню «Слайды»
+                </p>
+            </div>
         </div>
-
-        <p class="hint-keys reveal" style="--d:6">
-          <kbd>←</kbd><kbd>→</kbd><span>или</span><kbd>пробел</kbd><span>— листать</span>
-        </p>
-      </div>
     </section>
 
-    <!-- ================= 2. ЗАЧЕМ ================= -->
-    <section class="slide" aria-label="Зачем менять сленг">
-      <div class="slide-inner">
-        <header class="slide-head">
-          <span class="eyebrow reveal" style="--d:0">01 · зачем</span>
-          <h2 class="reveal" style="--d:1">Зачем менять сленг?</h2>
-        </header>
-
-        <div class="cards">
-          <article class="card reveal" style="--d:2;--accent:#22d3ee">
-            <span class="num" aria-hidden="true">01</span>
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6"/>
-              </svg>
+    <!-- ===== 2. Теория ===== -->
+    <section class="slide" data-name="Что такое старославянизмы" aria-hidden="true">
+        <div class="wrap">
+            <div class="s-head fade-up">
+                <p class="s-kicker">Слайд 02 · Теория</p>
+                <h2 class="s-title">Что такое старославянизмы</h2>
+                <p class="s-sub">
+                    Это слова, пришедшие в русский язык из старославянского — языка богослужебных книг.
+                    В обычной речи они звучат книжно и торжественно, а в поэзии создают особую высоту.
+                    Узнать старославянизм можно по нескольким приметам.
+                </p>
+                <div class="hairline"></div>
             </div>
-            <h3>Сленг сужает речь</h3>
-            <p>
-              Когда на всё есть десяток слов вроде «имба» и «топ», мысль теряет оттенки.
-              На сочинении или защите проекта сложно объяснить идею, если в запасе только
-              «ну, это, типа». Богатый словарь даёт свободу выбрать точное слово.
+
+            <div class="feat-grid">
+                <article class="feat fade-up" style="--d:.08s">
+                    <div class="feat-k">01 · фонетика</div>
+                    <h3>Неполногласие <span class="gold">-ра- / -ла-</span></h3>
+                    <p>Там, где в русском слове стоит полногласие -оро- / -оло-, в старославянском — краткая форма.</p>
+                    <div class="pairs">
+                        <span>глас</span><i>—</i><span>голос</span>
+                        <span>влачился</span><i>—</i><span>волочился</span>
+                        <span>врата</span><i>—</i><span>ворота</span>
+                    </div>
+                </article>
+
+                <article class="feat fade-up" style="--d:.14s">
+                    <div class="feat-k">02 · фонетика</div>
+                    <h3>Сочетания <span class="gold">жд / щ</span></h3>
+                    <p>Старославянские сочетания на месте привычных русских звуков — ещё одна примета книжного слова.</p>
+                    <div class="pairs">
+                        <span>надежда</span><i>—</i><span>надёжа</span>
+                        <span>виждь</span><i>—</i><span>видеть</span>
+                        <span>глаголющий</span>
+                    </div>
+                </article>
+
+                <article class="feat fade-up" style="--d:.2s">
+                    <div class="feat-k">03 · словообразование</div>
+                    <h3>Приставки <span class="gold">воз- / вос-</span></h3>
+                    <p>Книжные приставки придают глаголу торжественность. Сравните с нейтральными русскими формами.</p>
+                    <div class="pairs">
+                        <span>воззвал</span><i>—</i><span>позвал</span>
+                        <span>восстань</span><i>—</i><span>встань</span>
+                    </div>
+                </article>
+
+                <article class="feat fade-up" style="--d:.26s">
+                    <div class="feat-k">04 · словообразование</div>
+                    <h3>Суффиксы <span class="gold">-ени- / -ащ- / -аньj-</span></h3>
+                    <p>Отвлечённые существительные и причастия с такими суффиксами звучат как церковный текст.</p>
+                    <div class="pairs">
+                        <span>видение</span>
+                        <span>глаголющий</span>
+                        <span>содроганье</span>
+                    </div>
+                </article>
+            </div>
+
+            <p class="note fade-up" style="--d:.32s">
+                Проще всего проверить себя так: если у слова есть «обычный» русский двойник
+                (глас — голос, уста — губы, десница — правая рука), перед нами почти наверняка старославянизм.
             </p>
-          </article>
-
-          <article class="card reveal" style="--d:3;--accent:#8b5cf6">
-            <span class="num" aria-hidden="true">02</span>
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-              </svg>
-            </div>
-            <h3>Русский язык богаче и точнее</h3>
-            <p>
-              У одного чувства десятки оттенков: неловко, совестно, не по себе.
-              Литературные синонимы помогают сказать именно то, что ты чувствуешь,
-              а не «жесть» на все случаи. В переписке с учителем это заметно сразу.
-            </p>
-          </article>
-
-          <article class="card reveal" style="--d:4;--accent:#f472b6">
-            <span class="num" aria-hidden="true">03</span>
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 3v18M5 6h14M7 6l-3 7h6L7 6zM17 6l-3 7h6l-3-7zM8 21h8"/>
-              </svg>
-            </div>
-            <h3>Уместность в учёбе и жизни</h3>
-            <p>
-              С друзьями можно чиллить и флексить — это ваш язык.
-              Но в докладе, заявлении или разговоре со старшими сленг звучит нелепо
-              и мешает тебя понять. Умение переключаться — признак зрелости.
-            </p>
-          </article>
         </div>
-      </div>
     </section>
 
-    <!-- ================= 3. ИСТОКИ ================= -->
-    <section class="slide origin-slide" aria-label="Откуда берётся сленг и чем богат русский язык">
-      <div class="slide-inner">
-        <header class="slide-head">
-          <span class="eyebrow reveal" style="--d:0">02 · истоки</span>
-          <h2 class="reveal" style="--d:1">Откуда берётся сленг<br />и чем богат русский язык</h2>
-        </header>
-
-        <div class="origin-grid">
-          <div class="origin-col reveal" style="--d:2;--accent:#22d3ee">
-            <div class="origin-head">
-              <span class="origin-badge" aria-hidden="true">↯</span>
-              <h3>Откуда берётся сленг</h3>
+    <!-- ===== 3. Текст ===== -->
+    <section class="slide" data-name="Текст «Пророка» с подсказками" aria-hidden="true">
+        <div class="wrap">
+            <div class="s-head fade-up">
+                <p class="s-kicker">Слайд 03 · Первоисточник</p>
+                <h2 class="s-title">«Пророк» — текст с подсказками</h2>
+                <p class="s-sub">
+                    Все старославянизмы подсвечены золотом. Наведите курсор или коснитесь слова —
+                    появится карточка с современным значением и признаком.
+                </p>
+                <div class="hairline"></div>
             </div>
 
-            <div class="origin-list">
-              <article class="origin-card">
-                <h4>Англицизмы из соцсетей и игр</h4>
-                <p>«Краш», «имба», «токсик» приходят из видео, чатов и игр — и быстро становятся своими.</p>
-              </article>
-              <article class="origin-card">
-                <h4>Экономия времени в переписке</h4>
-                <p>В чате хочется ответить одним словом: «+», «го», «пофиг». Скорость побеждает точность.</p>
-              </article>
-              <article class="origin-card">
-                <h4>Желание выделиться</h4>
-                <p>Сленг — пароль «своих»: он показывает, что ты из компании и понимаешь её шутки.</p>
-              </article>
-            </div>
-          </div>
+            <div class="poem-wrap">
+                <div class="poem fade-up" id="poemScroll" style="--d:.08s">
+                    <p class="poem-by">А. С. Пушкин · 1826</p>
 
-          <div class="origin-col reveal" style="--d:3;--accent:#f472b6">
-            <div class="origin-head">
-              <span class="origin-badge" aria-hidden="true">✦</span>
-              <h3>Чем богат русский язык</h3>
-            </div>
+                    <p class="stanza">
+                        <span class="line">Духовной жаждою томим,</span>
+                        <span class="line">В пустыне мрачной я <span class="slav" tabindex="0" data-w="влачился" data-m="волочился, медленно тянулся" data-f="неполногласие -ла-: волочился → влачился">влачился</span>, —</span>
+                        <span class="line">И <span class="slav" tabindex="0" data-w="шестикрылый" data-m="с шестью крыльями" data-f="сложение основ, книжное слово">шестикрылый</span> <span class="slav" tabindex="0" data-w="серафим" data-m="ангел высшего чина, ближайший к Богу" data-f="библейская лексика">серафим</span></span>
+                        <span class="line">На <span class="slav" tabindex="0" data-w="перепутье" data-m="место, где сходятся дороги; распутье" data-f="книжное слово с приставкой пере-">перепутье</span> мне явился.</span>
+                    </p>
 
-            <div class="origin-list">
-              <article class="origin-card phrase">
-                <h4>Бить баклуши</h4>
-                <p>Бездельничать, праздно проводить время: «Хватит бить баклуши — садись за проект».</p>
-              </article>
-              <article class="origin-card phrase">
-                <h4>Семи пядей во лбу</h4>
-                <p>Очень умный, сообразительный: «Он семи пядей во лбу, ему не нужна шпаргалка».</p>
-              </article>
-              <article class="origin-card phrase">
-                <h4>Как в воду глядел</h4>
-                <p>Точно предугадал событие: «Ты как в воду глядел — контрольная была сложной».</p>
-              </article>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+                    <p class="stanza">
+                        <span class="line"><span class="slav" tabindex="0" data-w="Перстами" data-m="пальцами (перст — палец)" data-f="лексический старославянизм">Перстами</span> легкими как сон</span>
+                        <span class="line">Моих <span class="slav" tabindex="0" data-w="зениц" data-m="зрачков, глаз (род. падеж мн. числа)" data-f="лексический старославянизм">зениц</span> коснулся он.</span>
+                        <span class="line"><span class="slav" tabindex="0" data-w="Отверзлись" data-m="открылись" data-f="книжная форма глагола «отверзти»">Отверзлись</span> <span class="slav" tabindex="0" data-w="вещие" data-m="предвидящие будущее, пророческие" data-f="книжная лексика высокого стиля">вещие</span> <span class="slav" tabindex="0" data-w="зеницы" data-m="зрачки, глаза" data-f="лексический старославянизм">зеницы</span>,</span>
+                        <span class="line">Как у испуганной орлицы.</span>
+                    </p>
 
-    <!-- ================= 4. СЛОВАРЬ ================= -->
-    <section class="slide" aria-label="Интерактивный словарь">
-      <div class="slide-inner">
-        <header class="slide-head">
-          <span class="eyebrow reveal" style="--d:0">03 · словарь</span>
-          <h2 class="reveal" style="--d:1">Словарь сленга</h2>
-          <p class="sub reveal" style="--d:2">Нажми на карточку — увидишь литературные синонимы</p>
-        </header>
+                    <p class="stanza">
+                        <span class="line">Моих ушей коснулся он, —</span>
+                        <span class="line">И их наполнил шум и звон:</span>
+                        <span class="line">И <span class="slav" tabindex="0" data-w="внял" data-m="услышал, воспринял" data-f="лексический старославянизм">внял</span> я неба <span class="slav" tabindex="0" data-w="содроганье" data-m="дрожь, трепет, колебание" data-f="суффикс -аньj-, отвлечённое существительное">содроганье</span>,</span>
+                        <span class="line">И <span class="slav" tabindex="0" data-w="горний" data-m="небесный, вышний" data-f="лексический старославянизм; антоним слова «дольний»">горний</span> ангелов полет,</span>
+                        <span class="line">И гад морских подводный ход,</span>
+                        <span class="line">И <span class="slav" tabindex="0" data-w="дольней" data-m="земной, нижней" data-f="лексический старославянизм">дольней</span> лозы <span class="slav" tabindex="0" data-w="прозябанье" data-m="произрастание, рост" data-f="приставка про-, книжное слово">прозябанье</span>.</span>
+                    </p>
 
-        <div class="dict-grid" id="dictGrid"></div>
-        <p class="flip-count" id="flipCount">открыто 0 / 10</p>
-      </div>
-    </section>
+                    <p class="stanza">
+                        <span class="line">И он к <span class="slav" tabindex="0" data-w="устам" data-m="губам, рту" data-f="лексический старославянизм">устам</span> моим приник,</span>
+                        <span class="line">И вырвал грешный мой язык,</span>
+                        <span class="line">И <span class="slav" tabindex="0" data-w="празднословный" data-m="пустой, вздорный в речах" data-f="сложение основ, книжное слово">празднословный</span> и лукавый,</span>
+                        <span class="line">И жало <span class="slav" tabindex="0" data-w="мудрыя" data-m="мудрой (старая форма прилагательного)" data-f="старославянское окончание -ыя">мудрыя</span> змеи</span>
+                        <span class="line">В <span class="slav" tabindex="0" data-w="уста" data-m="губы, рот" data-f="лексический старославянизм">уста</span> <span class="slav" tabindex="0" data-w="замершие" data-m="оцепеневшие, остановившиеся" data-f="книжное причастие">замершие</span> мои</span>
+                        <span class="line">Вложил <span class="slav" tabindex="0" data-w="десницею" data-m="правой рукой" data-f="лексический старославянизм">десницею</span> кровавой.</span>
+                    </p>
 
-    <!-- ================= 5. ПЕРЕВОДЧИК ДИАЛОГОВ ================= -->
-    <section class="slide" aria-label="Переводчик диалогов">
-      <div class="slide-inner">
-        <header class="slide-head">
-          <span class="eyebrow reveal" style="--d:0">04 · переводчик</span>
-          <h2 class="reveal" style="--d:1">Переводчик диалогов</h2>
-          <p class="sub reveal" style="--d:1">Живые школьные диалоги: переключи язык и посмотри, как меняется речь</p>
-        </header>
+                    <p class="stanza">
+                        <span class="line">И он мне грудь рассек мечом,</span>
+                        <span class="line">И сердце трепетное вынул,</span>
+                        <span class="line">И угль, пылающий огнем,</span>
+                        <span class="line">Во грудь <span class="slav" tabindex="0" data-w="отверстую" data-m="открытую, раскрытую" data-f="книжная форма прилагательного">отверстую</span> водвинул.</span>
+                    </p>
 
-        <div class="dialog-toolbar reveal" style="--d:2">
-          <button class="btn btn-primary btn-sm" type="button" id="translateBtn" aria-pressed="false">
-            <span class="swap-icon" aria-hidden="true">⇄</span>
-            <span id="translateLabel">Перевести на литературный русский</span>
-          </button>
-        </div>
+                    <p class="stanza">
+                        <span class="line">Как труп в пустыне я лежал,</span>
+                        <span class="line">И Бога <span class="slav" tabindex="0" data-w="глас" data-m="голос" data-f="неполногласие -ла-: голос → глас">глас</span> ко мне <span class="slav" tabindex="0" data-w="воззвал" data-m="позвал, обратился" data-f="приставка воз-">воззвал</span>:</span>
+                    </p>
 
-        <div class="dialogues" id="dialogues">
-          <article class="dialog-card reveal" style="--d:3">
-            <span class="dialog-scene">На перемене</span>
-            <div class="dialog-versions">
-              <div class="dialog-ver slang-ver">
-                <p>— Ты <mark class="hot">домаху</mark> сделал?</p>
-                <p>— Почти: там такой <mark class="hot">треш</mark>, я чуть не <mark class="hot">сгорел</mark>.</p>
-              </div>
-              <div class="dialog-ver lit-ver">
-                <p>— Ты <mark class="cool">домашнее задание</mark> выполнил?</p>
-                <p>— Почти: задание оказалось <mark class="cool">очень сложным</mark>, я почти <mark class="cool">выбился из сил</mark>.</p>
-              </div>
-            </div>
-          </article>
-
-          <article class="dialog-card reveal" style="--d:4">
-            <span class="dialog-scene">В столовой</span>
-            <div class="dialog-versions">
-              <div class="dialog-ver slang-ver">
-                <p>— У меня <mark class="hot">краш</mark> на новенькую.</p>
-                <p>— Не <mark class="hot">душни</mark>, просто подойди и скажи «привет».</p>
-              </div>
-              <div class="dialog-ver lit-ver">
-                <p>— Мне <mark class="cool">очень нравится</mark> новенькая.</p>
-                <p>— Не <mark class="cool">занудствуй</mark>, просто подойди и <mark class="cool">поздоровайся</mark>.</p>
-              </div>
-            </div>
-          </article>
-
-          <article class="dialog-card reveal" style="--d:5">
-            <span class="dialog-scene">После уроков</span>
-            <div class="dialog-versions">
-              <div class="dialog-ver slang-ver">
-                <p>— <mark class="hot">Го чиллить</mark> во дворе?</p>
-                <p>— <mark class="hot">Сорян</mark>, у меня тренировка. Но после — я в деле.</p>
-              </div>
-              <div class="dialog-ver lit-ver">
-                <p>— <mark class="cool">Пойдём отдыхать</mark> во двор?</p>
-                <p>— <mark class="cool">Извини</mark>, у меня тренировка. Но после я <mark class="cool">с удовольствием присоединюсь</mark>.</p>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-<!-- ================= 6. ЖИВАЯ СЦЕНКА И КВЕСТ ================= -->
-    <section class="slide quest-slide" aria-label="Квест: спаси Артемия на защите проекта">
-      <div class="slide-inner quest-wrap">
-        <header class="slide-head quest-head">
-          <span class="eyebrow reveal" style="--d:0">05 · квест</span>
-          <h2 class="reveal" style="--d:1">Спаси <span class="grad-text">Артемия</span> на защите проекта!</h2>
-          <p class="sub reveal" style="--d:1">Живая сценка в кабинете: помоги Артемию ответить по-русски</p>
-        </header>
-
-        <div class="classroom-stage reveal" id="classroomStage" style="--d:2">
-          <div class="stage-actions">
-            <button class="stage-btn" type="button" id="replayScene">↺ Повторить сценку</button>
-            <button class="stage-btn" type="button" id="skipScene">Пропустить →</button>
-            <button class="stage-btn stage-btn-sound" type="button" id="soundToggle" aria-pressed="true">🔊 Звук</button>
-          </div>
-
-          <div class="scene-frame">
-          <svg class="classroom-svg" id="classroomSvg" viewBox="0 0 1200 700" role="img"
-               aria-label="Нарисованный фломастерами школьный кабинет: зелёная доска, Наталья Леонидовна, Артемий, три ряда двухместных парт, синие стулья и одноклассники">
-            <defs>
-              <clipPath id="seatedTorsoClip">
-                <rect x="80" y="180" width="150" height="178"></rect>
-              </clipPath>
-
-              <g id="desk-double">
-                <rect x="-74" y="-112" width="46" height="66" rx="14" fill="url(#p-blue)" stroke="#2e2a2f" stroke-width="3"></rect>
-                <rect x="28" y="-112" width="46" height="66" rx="14" fill="url(#p-blue)" stroke="#2e2a2f" stroke-width="3"></rect>
-                <path d="M-70 -46 L-70 8 M-30 -46 L-30 8 M30 -46 L30 8 M70 -46 L70 8" fill="none" stroke="#2e2a2f" stroke-width="3" stroke-linecap="round"></path>
-                <path d="M-70 -46 L-70 8 M-30 -46 L-30 8" fill="none" stroke="#2f5280" stroke-width="1.4" opacity="0.6"></path>
-                <polygon points="-98,-92 98,-92 88,-66 -88,-66" fill="url(#p-wood)" stroke="#2e2a2f" stroke-width="3" stroke-linejoin="round"></polygon>
-                <rect x="-88" y="-66" width="176" height="14" rx="3" fill="#c79a63" stroke="#2e2a2f" stroke-width="2.4"></rect>
-                <path d="M-80 -50 L-86 6 M80 -50 L86 6" fill="none" stroke="#2e2a2f" stroke-width="5" stroke-linecap="round"></path>
-                <path d="M-86 4 L86 4" fill="none" stroke="#2e2a2f" stroke-width="3" stroke-linecap="round"></path>
-                <path d="M-12 -67 L-12 8" fill="none" stroke="#2e2a2f" stroke-width="1.6" opacity="0.25"></path>
-                <rect x="-44" y="-99" width="30" height="9" rx="2" fill="#2f6f74" stroke="#2e2a2f" stroke-width="2"></rect>
-                <rect x="-34" y="-104" width="24" height="8" rx="2" fill="#e8b23a" stroke="#2e2a2f" stroke-width="2"></rect>
-              </g>
-
-              <g id="pupil-a">
-                <path d="M-40 -118 C-34 -142 -18 -152 0 -152 C18 -152 34 -142 40 -118 L46 -48 L-46 -48 Z"
-                      fill="url(#p-teal)" stroke="#2e2a2f" stroke-width="3" stroke-linejoin="round"></path>
-                <path d="M-24 -154 C-24 -184 24 -184 24 -154 C24 -132 15 -124 0 -124 C-15 -124 -24 -132 -24 -154 Z"
-                      fill="#3b2a24" stroke="#2e2a2f" stroke-width="2.6" stroke-linejoin="round"></path>
-                <path d="M-6 -126 C-4 -116 4 -116 6 -126" fill="#f3c9a4" stroke="#2e2a2f" stroke-width="1.8"></path>
-                <path d="M-18 -158 C-10 -176 10 -176 18 -158" fill="none" stroke="#2e2a2f" stroke-width="2" opacity="0.3"></path>
-              </g>
-
-              <g id="pupil-b">
-                <path d="M-40 -118 C-34 -142 -18 -152 0 -152 C18 -152 34 -142 40 -118 L46 -48 L-46 -48 Z"
-                      fill="url(#p-mustard)" stroke="#2e2a2f" stroke-width="3" stroke-linejoin="round"></path>
-                <path d="M-24 -154 C-24 -182 24 -182 24 -154 C24 -132 15 -124 0 -124 C-15 -124 -24 -132 -24 -154 Z"
-                      fill="#d7b269" stroke="#2e2a2f" stroke-width="2.6" stroke-linejoin="round"></path>
-                <path d="M20 -166 C34 -172 42 -162 40 -150 C38 -140 28 -136 20 -142 Z"
-                      fill="#d7b269" stroke="#2e2a2f" stroke-width="2.4" stroke-linejoin="round"></path>
-                <circle cx="33" cy="-154" r="3" fill="#d96c4f" stroke="#2e2a2f" stroke-width="1.2"></circle>
-                <path d="M-18 -158 C-10 -176 10 -176 18 -158" fill="none" stroke="#2e2a2f" stroke-width="2" opacity="0.28"></path>
-              </g>
-
-              <g id="pupil-c">
-                <path d="M-40 -118 C-34 -142 -18 -152 0 -152 C18 -152 34 -142 40 -118 L46 -48 L-46 -48 Z"
-                      fill="url(#p-coral)" stroke="#2e2a2f" stroke-width="3" stroke-linejoin="round"></path>
-                <path d="M-26 -152 C-30 -182 30 -182 26 -152 C24 -132 14 -124 0 -124 C-14 -124 -24 -132 -26 -152 Z"
-                      fill="#24211f" stroke="#2e2a2f" stroke-width="2.6" stroke-linejoin="round"></path>
-                <circle cx="-20" cy="-162" r="7" fill="#24211f" stroke="#2e2a2f" stroke-width="2"></circle>
-                <circle cx="0" cy="-172" r="8" fill="#24211f" stroke="#2e2a2f" stroke-width="2"></circle>
-                <circle cx="20" cy="-162" r="7" fill="#24211f" stroke="#2e2a2f" stroke-width="2"></circle>
-                <path d="M-6 -126 C-4 -116 4 -116 6 -126" fill="#f3c9a4" stroke="#2e2a2f" stroke-width="1.8"></path>
-              </g>
-
-              <g id="pupil-d">
-                <path d="M-40 -118 C-34 -142 -18 -152 0 -152 C18 -152 34 -142 40 -118 L46 -48 L-46 -48 Z"
-                      fill="url(#p-navy)" stroke="#2e2a2f" stroke-width="3" stroke-linejoin="round"></path>
-                <path d="M-25 -156 C-25 -182 25 -182 25 -156 C25 -136 16 -126 0 -126 C-16 -126 -25 -136 -25 -156 Z"
-                      fill="#6b4228" stroke="#2e2a2f" stroke-width="2.6" stroke-linejoin="round"></path>
-                <path d="M-26 -150 C-16 -164 16 -164 26 -150" fill="none" stroke="#2e2a2f" stroke-width="2" opacity="0.35"></path>
-                <path d="M-6 -126 C-4 -116 4 -116 6 -126" fill="#f3c9a4" stroke="#2e2a2f" stroke-width="1.8"></path>
-              </g>
-
-              <g id="pupil-e">
-                <path d="M-40 -118 C-34 -142 -18 -152 0 -152 C18 -152 34 -142 40 -118 L46 -48 L-46 -48 Z"
-                      fill="#2f7f8a" stroke="#2e2a2f" stroke-width="3" stroke-linejoin="round"></path>
-                <path d="M-24 -154 C-24 -182 24 -182 24 -154 C24 -132 15 -124 0 -124 C-15 -124 -24 -132 -24 -154 Z"
-                      fill="#b5542f" stroke="#2e2a2f" stroke-width="2.6" stroke-linejoin="round"></path>
-                <path d="M-18 -160 C-12 -170 -4 -174 4 -174 C12 -174 20 -168 24 -158" fill="none" stroke="#7d3520" stroke-width="2" opacity="0.6"></path>
-                <path d="M-6 -126 C-4 -116 4 -116 6 -126" fill="#f3c9a4" stroke="#2e2a2f" stroke-width="1.8"></path>
-              </g>
-            </defs>
-
-            <!-- КОМНАТА -->
-            <g class="room-layer" filter="url(#rough)">
-              <rect width="1200" height="700" fill="#f4ead7"></rect>
-              <rect width="1200" height="396" fill="#efe3cd"></rect>
-              <path d="M0 118 H1200 M0 248 H1200" stroke="#e2d3ba" stroke-width="2" opacity="0.7"></path>
-              <rect y="386" width="1200" height="18" fill="#d9c5a4"></rect>
-              <path d="M0 404 H1200" stroke="#c5ac86" stroke-width="3" opacity="0.8"></path>
-              <rect y="404" width="1200" height="296" fill="#e8d2ae"></rect>
-              <path d="M0 458 H1200 M0 522 H1200 M0 586 H1200 M0 650 H1200" stroke="#d7ba91" stroke-width="2" opacity="0.75"></path>
-              <path d="M80 404 L38 700 M330 404 L286 700 M580 404 L552 700 M830 404 L864 700 M1080 404 L1128 700" stroke="#d4b78d" stroke-width="2" opacity="0.55"></path>
-
-              <g class="window">
-                <rect x="38" y="56" width="166" height="240" rx="7" fill="#cfe4e8" stroke="#2e2a2f" stroke-width="4"></rect>
-                <path d="M121 58 L121 294 M40 176 L202 176" fill="none" stroke="#2e2a2f" stroke-width="3"></path>
-                <path d="M56 84 C78 68 98 92 120 76" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.6" stroke-linecap="round"></path>
-                <path d="M136 222 C154 208 172 230 186 214" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.4" stroke-linecap="round"></path>
-                <rect x="27" y="292" width="188" height="12" rx="4" fill="#d9c5a4" stroke="#2e2a2f" stroke-width="2.4"></rect>
-              </g>
-
-              <g class="board">
-                <rect x="248" y="22" width="624" height="292" rx="12" fill="url(#p-wood)" stroke="#2e2a2f" stroke-width="4"></rect>
-                <rect x="266" y="40" width="588" height="256" rx="4" fill="url(#p-board)" stroke="#2e2a2f" stroke-width="3"></rect>
-                <rect x="238" y="314" width="644" height="16" rx="6" fill="url(#p-wood)" stroke="#2e2a2f" stroke-width="3"></rect>
-                <rect x="330" y="302" width="50" height="9" rx="4" fill="#f2ecda" stroke="#2e2a2f" stroke-width="1.8"></rect>
-                <rect x="390" y="302" width="32" height="9" rx="4" fill="#f4cfa7" stroke="#2e2a2f" stroke-width="1.8"></rect>
-                <path d="M520 302 L584 302 L574 316 L530 316 Z" fill="#e1d7c5" stroke="#2e2a2f" stroke-width="2"></path>
-                <text x="438" y="92" font-family="'Segoe Print','Comic Sans MS',cursive" font-size="24" fill="#f2ecda" opacity="0.9">русский язык</text>
-                <path d="M438 102 C470 98 512 102 556 99" fill="none" stroke="#f2ecda" stroke-width="2.2" opacity="0.55" stroke-linecap="round"></path>
-                <g fill="none" stroke="#f2ecda" stroke-width="2.6" stroke-linecap="round" opacity="0.45">
-                  <path d="M704 78 L704 94 M696 86 L712 86"></path>
-                  <circle cx="732" cy="120" r="13"></circle>
-                  <path d="M725 125 C730 116 738 116 741 123"></path>
-                  <path d="M692 230 C710 222 728 228 736 242"></path>
-                </g>
-              </g>
-            </g>
-
-            <!-- МЕЛОВОЕ СЛОВО -->
-            <g class="chalk-word" id="chalkWord" filter="url(#rough-soft)" transform="rotate(-1.4 430 210)">
-              <text class="chalk-letter" x="292" y="222" font-family="'Segoe Print','Comic Sans MS',cursive" font-size="76" fill="#f5efdd">а</text>
-              <text class="chalk-letter" x="338" y="222" font-family="'Segoe Print','Comic Sans MS',cursive" font-size="76" fill="#f5efdd">г</text>
-              <text class="chalk-letter" x="378" y="222" font-family="'Segoe Print','Comic Sans MS',cursive" font-size="76" fill="#f5efdd">р</text>
-              <text class="chalk-letter" x="418" y="222" font-family="'Segoe Print','Comic Sans MS',cursive" font-size="76" fill="#f5efdd">и</text>
-              <text class="chalk-letter" x="456" y="222" font-family="'Segoe Print','Comic Sans MS',cursive" font-size="76" fill="#f5efdd">ц</text>
-              <text class="chalk-letter" x="500" y="222" font-family="'Segoe Print','Comic Sans MS',cursive" font-size="76" fill="#f5efdd">а</text>
-              <path class="chalk-underline" d="M294 244 C350 238 410 246 464 241 C504 238 536 242 556 240"
-                    fill="none" stroke="#f2ecda" stroke-width="4" stroke-linecap="round" opacity="0.75"></path>
-            </g>
-
-            <!-- УЧИТЕЛЬ И АРТЕМИЙ У ДОСКИ -->
-            <g class="teacher-actor" id="teacherActor" filter="url(#rough)" transform="translate(848 36) scale(0.58)">
-              <g class="teacher-pose is-active" data-pose="call"><use href="#nat-call"></use></g>
-              <g class="teacher-pose" data-pose="stern"><use href="#nat-stern"></use></g>
-              <g class="teacher-pose" data-pose="smile"><use href="#nat-smile"></use></g>
-            </g>
-
-            <g class="board-art is-hidden" id="boardArt" filter="url(#rough)" transform="translate(596 34) scale(0.55)">
-              <g class="art-pose is-active" data-pose="board"><use href="#art-board"></use></g>
-              <g class="art-pose" data-pose="blush"><use href="#art-blush"></use></g>
-              <g class="art-pose" data-pose="wink"><use href="#art-wink"></use></g>
-            </g>
-
-            <!-- ОДНОКЛАССНИКИ -->
-            <g class="pupils" id="pupils" filter="url(#rough)">
-              <g class="pupil-wrap" transform="translate(224 392) scale(0.52)"><g class="pupil"><use href="#pupil-b"></use></g></g>
-              <g class="pupil-wrap" transform="translate(976 392) scale(0.52)"><g class="pupil"><use href="#pupil-d"></use></g></g>
-
-              <g class="pupil-wrap" transform="translate(766 492) scale(0.684)"><g class="pupil"><use href="#pupil-e"></use></g></g>
-              <g class="pupil-wrap" transform="translate(961 492) scale(0.684)"><g class="pupil"><use href="#pupil-a"></use></g></g>
-
-              <g class="pupil-wrap" transform="translate(127 606) scale(0.86)"><g class="pupil"><use href="#pupil-a"></use></g></g>
-              <g class="pupil-wrap" transform="translate(213 606) scale(0.86)"><g class="pupil"><use href="#pupil-c"></use></g></g>
-              <g class="pupil-wrap" transform="translate(337 606) scale(0.86)"><g class="pupil"><use href="#pupil-b"></use></g></g>
-              <g class="pupil-wrap" transform="translate(423 606) scale(0.86)"><g class="pupil"><use href="#pupil-d"></use></g></g>
-              <g class="pupil-wrap" transform="translate(557 606) scale(0.86)"><g class="pupil"><use href="#pupil-e"></use></g></g>
-              <g class="pupil-wrap" transform="translate(782 606) scale(0.86)"><g class="pupil"><use href="#pupil-a"></use></g></g>
-              <g class="pupil-wrap" transform="translate(992 606) scale(0.86)"><g class="pupil"><use href="#pupil-c"></use></g></g>
-              <g class="pupil-wrap" transform="translate(1078 606) scale(0.86)"><g class="pupil"><use href="#pupil-b"></use></g></g>
-            </g>
-
-            <!-- ПАРТЫ: 3 РЯДА × 5 ДВОЙНЫХ -->
-            <g class="desks-layer" filter="url(#rough)">
-              <g transform="translate(250 392) scale(0.58)"><use href="#desk-double"></use></g>
-              <g transform="translate(425 392) scale(0.58)"><use href="#desk-double"></use></g>
-              <g transform="translate(600 392) scale(0.58)"><use href="#desk-double"></use></g>
-              <g transform="translate(775 392) scale(0.58)"><use href="#desk-double"></use></g>
-              <g transform="translate(950 392) scale(0.58)"><use href="#desk-double"></use></g>
-
-              <g transform="translate(205 492) scale(0.76)"><use href="#desk-double"></use></g>
-              <g transform="translate(405 492) scale(0.76)"><use href="#desk-double"></use></g>
-              <g transform="translate(600 492) scale(0.76)"><use href="#desk-double"></use></g>
-              <g transform="translate(800 492) scale(0.76)"><use href="#desk-double"></use></g>
-              <g transform="translate(995 492) scale(0.76)"><use href="#desk-double"></use></g>
-
-              <g transform="translate(170 606) scale(0.95)"><use href="#desk-double"></use></g>
-              <g transform="translate(380 606) scale(0.95)"><use href="#desk-double"></use></g>
-              <g transform="translate(600 606) scale(0.95)"><use href="#desk-double"></use></g>
-              <g transform="translate(825 606) scale(0.95)"><use href="#desk-double"></use></g>
-              <g transform="translate(1035 606) scale(0.95)"><use href="#desk-double"></use></g>
-            </g>
-
-            <!-- АРТЕМИЙ ЗА ПАРТОЙ -->
-            <g class="art-seated" id="artSeated" filter="url(#rough)" transform="translate(99 268) scale(0.48)">
-              <rect x="94" y="192" width="112" height="180" rx="20" fill="url(#p-blue)" stroke="#2e2a2f" stroke-width="6"></rect>
-              <path d="M104 366 L104 402 M196 366 L196 402" fill="none" stroke="#2e2a2f" stroke-width="6" stroke-linecap="round"></path>
-              <g clip-path="url(#seatedTorsoClip)">
-                <use href="#art-torso"></use>
-              </g>
-              <path d="M112 262 C96 284 90 312 100 334 C106 345 118 342 122 334" fill="none" stroke="#2e2a2f" stroke-width="23" stroke-linecap="round"></path>
-              <path d="M112 262 C96 284 90 312 100 334 C106 345 118 342 122 334" fill="none" stroke="#f3c9a4" stroke-width="17" stroke-linecap="round"></path>
-              <path d="M116 326 C110 332 112 342 120 346 C128 350 136 344 136 336 C136 328 124 322 116 326 Z"
-                    fill="#f3c9a4" stroke="#2e2a2f" stroke-width="2.4" stroke-linejoin="round"></path>
-              <path d="M188 262 C204 284 210 312 200 334 C194 345 182 342 178 334" fill="none" stroke="#2e2a2f" stroke-width="23" stroke-linecap="round"></path>
-              <path d="M188 262 C204 284 210 312 200 334 C194 345 182 342 178 334" fill="none" stroke="#f3c9a4" stroke-width="17" stroke-linecap="round"></path>
-              <path d="M184 326 C190 332 188 342 180 346 C172 350 164 344 164 336 C164 328 176 322 184 326 Z"
-                    fill="#f3c9a4" stroke="#2e2a2f" stroke-width="2.4" stroke-linejoin="round"></path>
-
-              <use href="#art-head"></use>
-              <path d="M112 122 C121 114 133 113 143 118" fill="none" stroke="#2e2a2f" stroke-width="4" stroke-linecap="round"></path>
-              <path d="M157 118 C167 113 179 114 188 122" fill="none" stroke="#2e2a2f" stroke-width="4" stroke-linecap="round"></path>
-              <ellipse cx="126" cy="138" rx="14.5" ry="10" fill="#fdfbf2" stroke="#2e2a2f" stroke-width="2.2"></ellipse>
-              <circle cx="122" cy="139" r="5.3" fill="#2e2a2f"></circle>
-              <ellipse cx="174" cy="138" rx="14.5" ry="10" fill="#fdfbf2" stroke="#2e2a2f" stroke-width="2.2"></ellipse>
-              <circle cx="170" cy="139" r="5.3" fill="#2e2a2f"></circle>
-              <path d="M136 169 C142 174 147 169 151 172 C155 169 160 174 165 168" fill="none" stroke="#2e2a2f" stroke-width="2.6" stroke-linecap="round"></path>
-              <use href="#art-glasses"></use>
-            </g>
-
-            <!-- МЕТКА МЕСТА АРТЕМИЯ -->
-            <g class="seat-mark" filter="url(#rough-soft)">
-              <path d="M132 396 L138 408 L151 410 L141 419 L143 432 L132 426 L121 432 L123 419 L113 410 L126 408 Z"
-                    fill="#e8b23a" stroke="#2e2a2f" stroke-width="2.2" stroke-linejoin="round"></path>
-              <path d="M156 414 C170 418 178 426 182 438" fill="none" stroke="#2e2a2f" stroke-width="2" stroke-linecap="round" opacity="0.6"></path>
-              <text x="150" y="452" font-family="'Segoe Print','Comic Sans MS',cursive" font-size="14" fill="#2e2a2f">Артемий</text>
-            </g>
-
-            <!-- ХОДЯЩИЙ АРТЕМИЙ -->
-            <g class="art-walker is-hidden" id="artWalker" filter="url(#rough)">
-              <g class="walker-bob">
-                <ellipse cx="150" cy="584" rx="92" ry="12" fill="#2e2a2f" opacity="0.1"></ellipse>
-
-                <g class="walker-leg leg-l" transform="translate(132 372)">
-                  <g class="leg-swing">
-                    <path d="M0 -6 C-4 42 -8 96 -6 138" fill="none" stroke="#2e2a2f" stroke-width="40" stroke-linecap="round"></path>
-                    <path d="M0 -6 C-4 42 -8 96 -6 138" fill="none" stroke="url(#p-jeans)" stroke-width="33" stroke-linecap="round"></path>
-                    <use href="#art-shoe-left" transform="translate(-132 -372)"></use>
-                  </g>
-                </g>
-
-                <g class="walker-leg leg-r" transform="translate(168 372)">
-                  <g class="leg-swing">
-                    <path d="M0 -6 C4 42 8 96 6 132" fill="none" stroke="#2e2a2f" stroke-width="40" stroke-linecap="round"></path>
-                    <path d="M0 -6 C4 42 8 96 6 132" fill="none" stroke="url(#p-jeans)" stroke-width="33" stroke-linecap="round"></path>
-                    <use href="#art-shoe-right" transform="translate(-168 -372)"></use>
-                  </g>
-                </g>
-
-                <use href="#art-torso"></use>
-
-                <g class="walker-arm arm-l" transform="translate(108 272)">
-                  <g class="arm-swing">
-                    <path d="M-4 0 C-10 24 -12 46 -10 66" fill="none" stroke="#2e2a2f" stroke-width="23" stroke-linecap="round"></path>
-                    <path d="M-4 0 C-10 24 -12 46 -10 66" fill="none" stroke="#f3c9a4" stroke-width="17" stroke-linecap="round"></path>
-                    <path d="M-18 62 C-24 66 -23 76 -16 80 C-9 84 -1 79 0 71 C1 63 -10 56 -18 62 Z"
-                          fill="#f3c9a4" stroke="#2e2a2f" stroke-width="2.4" stroke-linejoin="round"></path>
-                  </g>
-                </g>
-
-                <g class="walker-arm arm-r" transform="translate(192 272)">
-                  <g class="arm-swing">
-                    <path d="M4 0 C10 24 12 46 10 64" fill="none" stroke="#2e2a2f" stroke-width="23" stroke-linecap="round"></path>
-                    <path d="M4 0 C10 24 12 46 10 64" fill="none" stroke="#f3c9a4" stroke-width="17" stroke-linecap="round"></path>
-                    <path d="M0 60 C-6 64 -6 74 2 78 C10 82 18 76 18 68 C18 60 8 54 0 60 Z"
-                          fill="#f3c9a4" stroke="#2e2a2f" stroke-width="2.4" stroke-linejoin="round"></path>
-                    <g transform="rotate(-22 14 62)">
-                      <rect x="9" y="38" width="11" height="36" rx="4" fill="#fbf6e6" stroke="#2e2a2f" stroke-width="2.2"></rect>
-                    </g>
-                  </g>
-                </g>
-
-                <use href="#art-head"></use>
-                <path d="M112 122 C121 114 133 113 143 118" fill="none" stroke="#2e2a2f" stroke-width="4" stroke-linecap="round"></path>
-                <path d="M157 118 C167 113 179 114 188 122" fill="none" stroke="#2e2a2f" stroke-width="4" stroke-linecap="round"></path>
-                <ellipse cx="126" cy="138" rx="14.5" ry="10" fill="#fdfbf2" stroke="#2e2a2f" stroke-width="2.2"></ellipse>
-                <circle cx="125" cy="139" r="5.3" fill="#2e2a2f"></circle>
-                <ellipse cx="174" cy="138" rx="14.5" ry="10" fill="#fdfbf2" stroke="#2e2a2f" stroke-width="2.2"></ellipse>
-                <circle cx="173" cy="139" r="5.3" fill="#2e2a2f"></circle>
-                <path d="M137 169 C144 175 156 175 163 169" fill="none" stroke="#2e2a2f" stroke-width="2.7" stroke-linecap="round"></path>
-                <use href="#art-glasses"></use>
-              </g>
-            </g>
-
-            <!-- ВСПЫШКА ПОДСКАЗКИ -->
-            <g class="hint-flash" id="hintFlash" aria-hidden="true">
-              <circle cx="680" cy="54" r="62" fill="#fff3b0" opacity="0.55"></circle>
-              <g fill="none" stroke="#e8b23a" stroke-width="4" stroke-linecap="round">
-                <path d="M680 4 L680 18 M680 92 L680 108 M616 54 L630 54 M730 54 L744 54"></path>
-                <path d="M632 8 L644 20 M716 84 L728 96 M728 10 L716 22 M644 86 L632 98"></path>
-              </g>
-            </g>
-          </svg>
-
-          <div class="teacher-bubble" id="teacherBubble" aria-live="polite">
-            <span id="teacherBubbleText">Ну так, Артемий, выходи к доске, ответь-ка мне...</span>
-          </div>
-          </div>
-
-          <div class="quest-card" id="questCard" aria-live="polite">
-            <div class="quest-card-head">
-              <span class="quest-step" id="questStep">Сцена 1 / 5</span>
-              <div class="chance">
-                <div class="chance-label">
-                  <span>Шанс получить пятёрку</span>
-                  <b id="chanceValue">0%</b>
+                    <p class="stanza">
+                        <span class="line">«<span class="slav" tabindex="0" data-w="Восстань" data-m="встань, поднимись" data-f="приставка вос-">Восстань</span>, пророк, и <span class="slav" tabindex="0" data-w="виждь" data-m="смотри, узри" data-f="сочетание жд: видеть → виждь">виждь</span>, и <span class="slav" tabindex="0" data-w="внемли" data-m="слушай, внимай" data-f="лексический старославянизм">внемли</span>,</span>
+                        <span class="line"><span class="slav" tabindex="0" data-w="Исполнись" data-m="наполнись" data-f="книжная приставка ис-">Исполнись</span> волею моей,</span>
+                        <span class="line">И, обходя моря и земли,</span>
+                        <span class="line"><span class="slav" tabindex="0" data-w="Глаголом" data-m="словом, речью (глагол — слово)" data-f="лексический старославянизм">Глаголом</span> жги сердца людей.»</span>
+                    </p>
                 </div>
-                <div class="chance-track" id="chanceTrack" role="progressbar"
-                     aria-label="Шанс получить пятёрку" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-                  <div class="chance-fill" id="chanceFill"></div>
-                </div>
-              </div>
-            </div>
 
-            <div class="quest-card-body" id="questBody">
-              <p class="quest-situation" id="questSituation">Артемий у доски и ждёт подсказки.</p>
-              <p class="artemiy-say">— <span id="artemiyLine">Я начал агриться, когда проект не запустился…</span></p>
-              <div class="quest-options" id="questOptions"></div>
-            </div>
+                <aside class="fade-up" style="--d:.18s">
+                    <div class="side-card">
+                        <h3>Найдено в тексте</h3>
+                        <div class="counter-big"><b id="seenCount">0</b> <small>из 28 старославянизмов</small></div>
+                        <div class="seen-bar"><i id="seenBar"></i></div>
+                        <div class="all-found" id="allFound">Все старославянизмы найдены ✦</div>
+                    </div>
 
-            <div class="quest-result" id="questResult" hidden>
-              <span class="result-eyebrow">Защита завершена</span>
-              <div class="result-score"><span id="resultPercent">100</span><span class="result-of">%</span></div>
-              <p class="result-title" id="resultTitle"></p>
-              <p class="result-text" id="resultText"></p>
-              <div class="result-actions">
-                <button class="btn btn-primary btn-sm" type="button" id="questRetry">↺ Спасти Артемия ещё раз</button>
-                <button class="btn btn-ghost btn-sm" type="button" data-go="0">В начало презентации</button>
-              </div>
+                    <div class="side-card">
+                        <h3>Как читать</h3>
+                        <p>Наведение или касание открывает значение слова и его признак. Нажмите на слово ещё раз, чтобы закрыть карточку.</p>
+                        <div class="legend-item"><b>золото</b> — старославянизм</div>
+                        <div class="legend-item"><b>подчёркнуто</b> — уже открыто</div>
+                    </div>
+                </aside>
             </div>
-          </div>
         </div>
-      </div>
     </section>
 
-  </main>
+    <!-- ===== 4. Классификация ===== -->
+    <section class="slide" data-name="Классификация старославянизмов" aria-hidden="true">
+        <div class="wrap">
+            <div class="s-head fade-up">
+                <p class="s-kicker">Слайд 04 · Разбор</p>
+                <h2 class="s-title">Классификация старославянизмов</h2>
+                <p class="s-sub">
+                    Одни и те же слова можно рассматривать с разных сторон. Выберите группу,
+                    чтобы оставить только нужные карточки.
+                </p>
+                <div class="hairline"></div>
+            </div>
 
-  <nav class="navbar" aria-label="Навигация по слайдам">
-    <div class="dots" id="dots"></div>
-    <div class="nav-arrows">
-      <button class="nav-btn" type="button" id="prevBtn" aria-label="Предыдущий слайд">←</button>
-      <button class="nav-btn nav-btn-primary" type="button" id="nextBtn" aria-label="Следующий слайд">→</button>
+            <div class="chips fade-up" style="--d:.06s" role="group" aria-label="Фильтр по группам">
+                <button class="chip active" type="button" data-filter="all">Все · 22</button>
+                <button class="chip" type="button" data-filter="phon">Фонетические · 4</button>
+                <button class="chip" type="button" data-filter="word">Словообразовательные · 6</button>
+                <button class="chip" type="button" data-filter="lex">Лексические · 12</button>
+            </div>
+
+            <div class="cards fade-up" style="--d:.12s" id="cardsBox">
+                <!-- фонетические -->
+                <article class="filter-card" data-group="phon">
+                    <div class="w">глас</div>
+                    <div class="m">голос</div>
+                    <div class="g">неполногласие -ла-</div>
+                </article>
+                <article class="filter-card" data-group="phon">
+                    <div class="w">влачился</div>
+                    <div class="m">волочился, тянулся</div>
+                    <div class="g">неполногласие -ла-</div>
+                </article>
+                <article class="filter-card" data-group="phon">
+                    <div class="w">виждь</div>
+                    <div class="m">смотри</div>
+                    <div class="g">сочетание жд (видеть)</div>
+                </article>
+                <article class="filter-card" data-group="phon">
+                    <div class="w">мудрыя</div>
+                    <div class="m">мудрой</div>
+                    <div class="g">окончание -ыя</div>
+                </article>
+
+                <!-- словообразовательные -->
+                <article class="filter-card" data-group="word">
+                    <div class="w">воззвал</div>
+                    <div class="m">позвал, обратился</div>
+                    <div class="g">приставка воз-</div>
+                </article>
+                <article class="filter-card" data-group="word">
+                    <div class="w">восстань</div>
+                    <div class="m">встань, поднимись</div>
+                    <div class="g">приставка вос-</div>
+                </article>
+                <article class="filter-card" data-group="word">
+                    <div class="w">прозябанье</div>
+                    <div class="m">произрастание, рост</div>
+                    <div class="g">приставка про-</div>
+                </article>
+                <article class="filter-card" data-group="word">
+                    <div class="w">содроганье</div>
+                    <div class="m">дрожь, трепет</div>
+                    <div class="g">суффикс -аньj-</div>
+                </article>
+                <article class="filter-card" data-group="word">
+                    <div class="w">празднословный</div>
+                    <div class="m">пустой в речах</div>
+                    <div class="g">сложение основ</div>
+                </article>
+                <article class="filter-card" data-group="word">
+                    <div class="w">шестикрылый</div>
+                    <div class="m">с шестью крыльями</div>
+                    <div class="g">сложение основ</div>
+                </article>
+
+                <!-- лексические -->
+                <article class="filter-card" data-group="lex">
+                    <div class="w">перстами</div>
+                    <div class="m">пальцами</div>
+                    <div class="g">лексический</div>
+                </article>
+                <article class="filter-card" data-group="lex">
+                    <div class="w">зеницы</div>
+                    <div class="m">зрачки, глаза</div>
+                    <div class="g">лексический</div>
+                </article>
+                <article class="filter-card" data-group="lex">
+                    <div class="w">уста</div>
+                    <div class="m">губы, рот</div>
+                    <div class="g">лексический</div>
+                </article>
+                <article class="filter-card" data-group="lex">
+                    <div class="w">десница</div>
+                    <div class="m">правая рука</div>
+                    <div class="g">лексический</div>
+                </article>
+                <article class="filter-card" data-group="lex">
+                    <div class="w">отверзлись</div>
+                    <div class="m">открылись</div>
+                    <div class="g">лексический</div>
+                </article>
+                <article class="filter-card" data-group="lex">
+                    <div class="w">внемли</div>
+                    <div class="m">слушай, внимай</div>
+                    <div class="g">лексический</div>
+                </article>
+                <article class="filter-card" data-group="lex">
+                    <div class="w">глаголом</div>
+                    <div class="m">словом, речью</div>
+                    <div class="g">лексический</div>
+                </article>
+                <article class="filter-card" data-group="lex">
+                    <div class="w">горний</div>
+                    <div class="m">небесный, вышний</div>
+                    <div class="g">лексический</div>
+                </article>
+                <article class="filter-card" data-group="lex">
+                    <div class="w">дольний</div>
+                    <div class="m">земной, нижний</div>
+                    <div class="g">лексический</div>
+                </article>
+                <article class="filter-card" data-group="lex">
+                    <div class="w">серафим</div>
+                    <div class="m">ангел высшего чина</div>
+                    <div class="g">лексический</div>
+                </article>
+                <article class="filter-card" data-group="lex">
+                    <div class="w">перепутье</div>
+                    <div class="m">распутье</div>
+                    <div class="g">лексический</div>
+                </article>
+                <article class="filter-card" data-group="lex">
+                    <div class="w">вещие</div>
+                    <div class="m">предвидящие будущее</div>
+                    <div class="g">лексический</div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 5. Художественная роль ===== -->
+    <section class="slide" data-name="Художественная роль" aria-hidden="true">
+        <div class="wrap">
+            <div class="s-head fade-up">
+                <p class="s-kicker">Слайд 05 · Смысл</p>
+                <h2 class="s-title">Зачем они нужны в «Пророке»</h2>
+                <p class="s-sub">
+                    Старославянизмы здесь не украшение, а способ построить особый мир стихотворения.
+                </p>
+                <div class="hairline"></div>
+            </div>
+
+            <div class="role-grid">
+                <article class="role fade-up" style="--d:.08s">
+                    <h3>Библейский, торжественный стиль</h3>
+                    <p>Старославянский — язык Писания и богослужения. Пушкин не цитирует Библию, но говорит её языком: серафим, десница, глас — и сцена сразу становится священной.</p>
+                </article>
+                <article class="role fade-up" style="--d:.14s">
+                    <h3>Контраст земного и небесного</h3>
+                    <p>«Горний» и «дольний», ангелы и «гад морских подводный ход» — книжная лексика выстраивает вертикаль мира: от преисподней до неба.</p>
+                </article>
+                <article class="role fade-up" style="--d:.2s">
+                    <h3>Тема духовного перерождения</h3>
+                    <p>Герой проходит путь смерти и воскресения: «как труп в пустыне я лежал». Древние, торжественные слова подчёркивают таинство преображения.</p>
+                </article>
+                <article class="role fade-up" style="--d:.26s">
+                    <h3>Торжественная звукопись</h3>
+                    <p>Неполногласие замедляет стих: «глас», «влачился» звучат протяжно и величаво, как церковное чтение.</p>
+                </article>
+            </div>
+
+            <div class="axis fade-up" style="--d:.3s">
+                <span><b>горний</b> — небесный, вышний</span>
+                <span class="arr" aria-hidden="true">↑ ↓</span>
+                <span><b>дольний</b> — земной, нижний</span>
+                <span class="axis-tag">вертикаль мира</span>
+            </div>
+
+            <div class="quote fade-up" style="--d:.36s">
+                <p>«Восстань, пророк, и виждь, и внемли...<br>Глаголом жги сердца людей»</p>
+                <div class="gloss">
+                    глагол здесь — не часть речи, а слово, речь. Пророк должен действовать словом.
+                </div>
+            </div>
+
+            <p class="conclusion fade-up" style="--d:.38s">
+                <b>Вывод:</b> старославянизмы в «Пророке» — не просто устаревшие слова, а конструкция смысла.
+                Без них стихотворение не было бы ни библейским, ни пророческим.
+            </p>
+        </div>
+    </section>
+
+    <!-- ===== 6. Тест ===== -->
+    <section class="slide" data-name="Мини-тест" aria-hidden="true">
+        <div class="wrap">
+            <div class="s-head fade-up">
+                <p class="s-kicker">Слайд 06 · Проверка</p>
+                <h2 class="s-title">Мини-тест: проверь себя</h2>
+                <p class="s-sub">
+                    Пять вопросов без подвоха. Правильный ответ показывается сразу, в конце — оценка.
+                </p>
+                <div class="hairline"></div>
+            </div>
+
+            <div class="quiz-top fade-up" style="--d:.06s">
+                <span id="quizScore">Отвечено: 0 из 5</span>
+                <span class="quiz-hint">выбери вариант — проверка сразу</span>
+            </div>
+
+            <div id="quiz"></div>
+
+            <div class="result" id="quizResult" aria-live="polite">
+                <div class="score-num">0 / 5</div>
+                <div class="res-grade">Оценка: —</div>
+                <p class="res-text"></p>
+                <button class="btn" id="restartBtn" type="button">Пройти заново</button>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="bottombar">
+    <div class="author">Выполнил: Джалилов Артемий, 9А класс</div>
+    <div class="dots" id="dots" role="tablist" aria-label="Слайды"></div>
+    <div class="counter" id="counter">01 / 06</div>
+    <div class="nav">
+        <button id="prevBtn" type="button" aria-label="Предыдущий слайд">←</button>
+        <button id="nextBtn" type="button" aria-label="Следующий слайд">→</button>
     </div>
-  </nav>
+</footer>
 
-  <script src="script.js"></script>
+<!-- меню быстрого перехода -->
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Список слайдов">
+    <div class="menu-inner">
+        <div class="menu-head">
+            <span>Слайды презентации</span>
+            <button class="menu-close" id="menuClose" type="button" aria-label="Закрыть меню">×</button>
+        </div>
+        <div class="menu-list" id="menuList"></div>
+    </div>
+</div>
+
+<!-- всплывающая карточка слова -->
+<div class="tip" id="tip" role="tooltip">
+    <div class="tip-flag"></div>
+    <div class="tip-word"></div>
+    <div class="tip-mean"></div>
+</div>
+
+<script>
+(function () {
+    'use strict';
+
+    var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+    var total = slides.length;
+    var cur = 0;
+
+    var fill = document.querySelector('.progress-fill');
+    var counter = document.getElementById('counter');
+    var dotsBox = document.getElementById('dots');
+    var menu = document.getElementById('menu');
+    var menuList = document.getElementById('menuList');
+    var prevBtn = document.getElementById('prevBtn');
+    var nextBtn = document.getElementById('nextBtn');
+    var deck = document.getElementById('deck');
+
+    // точки и меню строим по самим слайдам, чтобы названия не дублировались в разметке
+    slides.forEach(function (s, i) {
+        var d = document.createElement('button');
+        d.className = 'dot';
+        d.type = 'button';
+        d.setAttribute('aria-label', 'Слайд ' + (i + 1) + ': ' + s.dataset.name);
+        d.addEventListener('click', function () { go(i); });
+        dotsBox.appendChild(d);
+
+        var mi = document.createElement('button');
+        mi.className = 'menu-item';
+        mi.type = 'button';
+        mi.innerHTML = '<span class="mi-num">0' + (i + 1) + '</span><span class="mi-title">' + s.dataset.name + '</span>';
+        mi.addEventListener('click', function () {
+            go(i);
+            closeMenu();
+        });
+        menuList.appendChild(mi);
+    });
+
+    function go(n) {
+        n = Math.max(0, Math.min(total - 1, n));
+        if (n === cur) return;
+
+        slides[cur].classList.remove('active');
+        slides[cur].setAttribute('aria-hidden', 'true');
+
+        cur = n;
+        slides[cur].classList.add('active');
+        slides[cur].removeAttribute('aria-hidden');
+        slides[cur].scrollTop = 0;
+
+        pinned = null;
+        hideTip();
+        update();
+        setHash(cur);
+        setTitle(cur);
+    }
+
+    // адрес слайда в строке браузера — удобно, если ссылку кидают одноклассникам
+    function setHash(n) {
+        var h = '#slide-' + (n + 1);
+        if (location.hash === h) return;
+        try {
+            history.replaceState(null, '', h);
+        } catch (err) {
+            location.hash = h;
+        }
+    }
+
+    function setTitle(n) {
+        var base = 'Старославянизмы в «Пророке» А. С. Пушкина — проект по литературе';
+        document.title = n === 0 ? base : slides[n].dataset.name + ' — «Пророк», старославянизмы';
+    }
+
+    function update() {
+        fill.style.width = ((cur + 1) / total * 100) + '%';
+        counter.textContent = '0' + (cur + 1) + ' / 0' + total;
+        prevBtn.disabled = cur === 0;
+        nextBtn.disabled = cur === total - 1;
+
+        Array.prototype.forEach.call(dotsBox.children, function (d, i) {
+            d.classList.toggle('active', i === cur);
+        });
+        Array.prototype.forEach.call(menuList.children, function (m, i) {
+            m.classList.toggle('active', i === cur);
+        });
+    }
+
+    prevBtn.addEventListener('click', function () { go(cur - 1); });
+    nextBtn.addEventListener('click', function () { go(cur + 1); });
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-go]'), function (el) {
+        el.addEventListener('click', function () { go(Number(el.dataset.go)); });
+    });
+
+    // клавиатура: стрелки влево/вправо, PageUp/PageDown, Home/End
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            closeMenu();
+            hideTip();
+            pinned = null;
+            return;
+        }
+        if (menu.classList.contains('open')) return;
+
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+            e.preventDefault();
+            go(cur + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+            e.preventDefault();
+            go(cur - 1);
+        } else if (e.key === 'Home') {
+            e.preventDefault();
+            go(0);
+        } else if (e.key === 'End') {
+            e.preventDefault();
+            go(total - 1);
+        }
+    });
+
+    // свайпы на телефоне; вертикальную прокрутку не перехватываем
+    var startX = 0, startY = 0, tracking = false;
+
+    deck.addEventListener('touchstart', function (e) {
+        if (e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        tracking = true;
+    }, { passive: true });
+
+    deck.addEventListener('touchend', function (e) {
+        if (!tracking) return;
+        tracking = false;
+        var t = e.changedTouches[0];
+        var dx = t.clientX - startX;
+        var dy = t.clientY - startY;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            go(dx < 0 ? cur + 1 : cur - 1);
+        }
+    }, { passive: true });
+
+    // меню
+    document.getElementById('menuBtn').addEventListener('click', function () {
+        menu.classList.add('open');
+    });
+    document.getElementById('menuClose').addEventListener('click', closeMenu);
+    menu.addEventListener('click', function (e) {
+        if (e.target === menu) closeMenu();
+    });
+
+    function closeMenu() {
+        menu.classList.remove('open');
+    }
+
+    // прямые ссылки на слайды: #slide-3 и т. п.
+    window.addEventListener('hashchange', function () {
+        var m = /^#slide-(\d+)$/.exec(location.hash);
+        if (!m) return;
+        var i = Number(m[1]) - 1;
+        if (i >= 0 && i < total) go(i);
+    });
+
+    // полноэкранный режим — чтобы показывать с проектора без панелей браузера
+    var fsBtn = document.getElementById('fsBtn');
+
+    function inFullscreen() {
+        return !!(document.fullscreenElement || document.webkitFullscreenElement);
+    }
+
+    function syncFsBtn() {
+        var on = inFullscreen();
+        fsBtn.classList.toggle('on', on);
+        fsBtn.title = on ? 'Выйти из полного экрана' : 'Полный экран';
+        fsBtn.setAttribute('aria-label', on ? 'Выйти из полного экрана' : 'Полный экран');
+    }
+
+    fsBtn.addEventListener('click', function () {
+        var el = document.documentElement;
+        try {
+            if (!inFullscreen()) {
+                var p = el.requestFullscreen ? el.requestFullscreen()
+                                               : (el.webkitRequestFullscreen ? el.webkitRequestFullscreen.call(el) : null);
+                if (p && p.catch) p.catch(function () {});
+            } else if (document.exitFullscreen) {
+                document.exitFullscreen();
+            } else if (document.webkitExitFullscreen) {
+                document.webkitExitFullscreen();
+            }
+        } catch (err) {
+            // старый браузер — просто ничего не делаем
+        }
+    });
+
+    document.addEventListener('fullscreenchange', syncFsBtn);
+    document.addEventListener('webkitfullscreenchange', syncFsBtn);
+
+    // ---- карточки старославянизмов ----
+    var tip = document.getElementById('tip');
+    var tipWord = tip.querySelector('.tip-word');
+    var tipMean = tip.querySelector('.tip-mean');
+    var tipFlag = tip.querySelector('.tip-flag');
+    var seenOut = document.getElementById('seenCount');
+    var seenBar = document.getElementById('seenBar');
+    var seen = [];
+    var pinned = null;
+
+    function showTip(el) {
+        tipWord.textContent = el.dataset.w;
+        tipMean.textContent = el.dataset.m;
+        tipFlag.textContent = el.dataset.f;
+        tip.classList.add('show');
+        placeTip(el);
+
+        if (seen.indexOf(el) === -1) {
+            seen.push(el);
+            el.classList.add('seen');
+            seenOut.textContent = seen.length;
+            seenBar.style.width = (seen.length / slavs.length * 100) + '%';
+            if (seen.length === slavs.length) {
+                document.getElementById('allFound').classList.add('show');
+            }
+        }
+    }
+
+    function placeTip(el) {
+        var r = el.getBoundingClientRect();
+        var tw = tip.offsetWidth;
+        var th = tip.offsetHeight;
+
+        var left = r.left + r.width / 2 - tw / 2;
+        left = Math.max(10, Math.min(window.innerWidth - tw - 10, left));
+
+        var top = r.top - th - 12;
+        if (top < 70) top = r.bottom + 12;
+        top = Math.min(top, window.innerHeight - th - 10);
+
+        tip.style.left = left + 'px';
+        tip.style.top = top + 'px';
+    }
+
+    function hideTip() {
+        tip.classList.remove('show');
+    }
+
+    var slavs = Array.prototype.slice.call(document.querySelectorAll('.slav'));
+
+    slavs.forEach(function (el) {
+        el.addEventListener('pointerenter', function (e) {
+            if (e.pointerType === 'mouse' && !pinned) showTip(el);
+        });
+        el.addEventListener('pointerleave', function (e) {
+            if (e.pointerType === 'mouse' && !pinned) hideTip();
+        });
+        // с клавиатуры тоже можно посмотреть значение
+        el.addEventListener('focus', function () { showTip(el); });
+        el.addEventListener('blur', function () {
+            if (pinned === el) pinned = null;
+            hideTip();
+        });
+        el.addEventListener('click', function (e) {
+            e.stopPropagation();
+            if (pinned === el) {
+                pinned = null;
+                hideTip();
+            } else {
+                pinned = el;
+                showTip(el);
+            }
+        });
+    });
+
+    document.addEventListener('click', function () {
+        pinned = null;
+        hideTip();
+    });
+
+    tip.addEventListener('click', function (e) { e.stopPropagation(); });
+
+    // при прокрутке текста карточка едет за словом, иначе прячется
+    var poemScroll = document.getElementById('poemScroll');
+    if (poemScroll) {
+        poemScroll.addEventListener('scroll', function () {
+            if (pinned) placeTip(pinned);
+            else hideTip();
+        }, { passive: true });
+    }
+
+    // то же для прокрутки самого слайда (важно на телефоне)
+    slides.forEach(function (s) {
+        s.addEventListener('scroll', function () {
+            if (pinned) placeTip(pinned);
+            else hideTip();
+        }, { passive: true });
+    });
+
+    window.addEventListener('resize', function () {
+        pinned = null;
+        hideTip();
+    });
+
+    // ---- фильтр на слайде 4 ----
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.filter-card'));
+
+    chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+            chips.forEach(function (c) { c.classList.remove('active'); });
+            chip.classList.add('active');
+
+            var f = chip.dataset.filter;
+            cards.forEach(function (card, i) {
+                var show = (f === 'all' || card.dataset.group === f);
+                card.classList.toggle('hide', !show);
+                if (show) {
+                    // перезапускаем анимацию появления
+                    card.style.animation = 'none';
+                    void card.offsetWidth;
+                    card.style.animation = '';
+                    card.style.animationDelay = (i * 0.02) + 's';
+                }
+            });
+        });
+    });
+
+    // ---- тест ----
+    var quizData = [
+        {
+            q: 'Что такое старославянизмы?',
+            o: [
+                'Слова, пришедшие из старославянского — языка богослужебных книг',
+                'Заимствования из греческого языка',
+                'Просторечные слова, запрещённые в литературе',
+                'Слова, придуманные лично Пушкиным'
+            ],
+            a: 0,
+            why: 'Старославянизмы пришли в русскую литературную речь из старославянского языка — языка церковных книг.'
+        },
+        {
+            q: 'Какой фонетический признак объединяет слова «глас» и «влачился»?',
+            o: [
+                'Сочетание жд',
+                'Неполногласие -ла- (ср. «голос», «волочился»)',
+                'Приставка воз-',
+                'Окончание -ыя'
+            ],
+            a: 1,
+            why: 'В русских вариантах здесь полногласие -оло-: голос, волочился. Краткая форма -ла- — примета старославянизма.'
+        },
+        {
+            q: 'Что означает слово «десница»?',
+            o: [
+                'Левая рука',
+                'Правая рука',
+                'Грудь',
+                'Глаз'
+            ],
+            a: 1,
+            why: 'Десница — правая рука. Отсюда и «одесную» — справа.'
+        },
+        {
+            q: 'В строке «Восстань, пророк, и виждь, и внемли» слово «виждь» значит…',
+            o: [
+                'иди',
+                'смотри',
+                'слушай',
+                'говори'
+            ],
+            a: 1,
+            why: '«Виждь» — повелительная форма от «видеть»: смотри, узри. Сочетание жд — тоже старославянская примета.'
+        },
+        {
+            q: 'Какую роль играют старославянизмы в «Пророке»?',
+            o: [
+                'Делают речь бытовой и разговорной',
+                'Создают библейский, торжественный, пророческий стиль',
+                'Служат для комического эффекта',
+                'Показывают, что герой необразован'
+            ],
+            a: 1,
+            why: 'Высокая книжная лексика приближает стихотворение к тексту Писания и подчёркивает тему духовного преображения.'
+        }
+    ];
+
+    var quizBox = document.getElementById('quiz');
+    var quizScore = document.getElementById('quizScore');
+    var result = document.getElementById('quizResult');
+    var answered = 0;
+    var correct = 0;
+
+    var messages = {
+        5: 'Отлично! Вы свободно читаете язык «Пророка» — старославянизмы вам больше не чужие.',
+        4: 'Хороший результат. Одна деталь ускользнула — вернитесь к слайду с классификацией.',
+        3: 'Неплохо, но теорию стоит повторить: признаки старославянизмов и их значения.',
+        2: 'Пока рановато. Перечитайте слайды 2 и 4 — и попробуйте ещё раз.'
+    };
+
+    function buildQuiz() {
+        quizBox.innerHTML = '';
+        result.classList.remove('show');
+        answered = 0;
+        correct = 0;
+        quizScore.textContent = 'Отвечено: 0 из ' + quizData.length;
+
+        quizData.forEach(function (item, qi) {
+            var q = document.createElement('div');
+            q.className = 'q fade-up';
+            q.style.setProperty('--d', (qi * 0.05) + 's');
+
+            var qt = document.createElement('div');
+            qt.className = 'qt';
+            qt.innerHTML = '<span class="qnum">0' + (qi + 1) + '</span>' + item.q;
+
+            var opts = document.createElement('div');
+            opts.className = 'opts';
+
+            item.o.forEach(function (text, oi) {
+                var b = document.createElement('button');
+                b.className = 'opt';
+                b.type = 'button';
+                b.textContent = text;
+
+                b.addEventListener('click', function () {
+                    if (q.dataset.done) return;
+                    q.dataset.done = '1';
+                    answered++;
+
+                    Array.prototype.forEach.call(opts.children, function (btn, bi) {
+                        btn.disabled = true;
+                        if (bi === item.a) btn.classList.add('right');
+                    });
+                    if (oi !== item.a) b.classList.add('wrong');
+                    else correct++;
+
+                    var why = document.createElement('div');
+                    why.className = 'why';
+                    why.textContent = item.why;
+                    q.appendChild(why);
+
+                    quizScore.textContent = 'Отвечено: ' + answered + ' из ' + quizData.length;
+
+                    if (answered === quizData.length) showResult();
+                });
+
+                opts.appendChild(b);
+            });
+
+            q.appendChild(qt);
+            q.appendChild(opts);
+            quizBox.appendChild(q);
+        });
+    }
+
+    function showResult() {
+        var grade;
+        if (correct === quizData.length) grade = 5;
+        else if (correct === quizData.length - 1) grade = 4;
+        else if (correct === 3) grade = 3;
+        else grade = 2;
+
+        result.querySelector('.score-num').textContent = correct + ' / ' + quizData.length;
+        result.querySelector('.res-grade').textContent = 'Оценка: ' + grade;
+        result.querySelector('.res-text').textContent = messages[grade];
+        result.classList.add('show');
+
+        setTimeout(function () {
+            result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 150);
+    }
+
+    document.getElementById('restartBtn').addEventListener('click', function () {
+        buildQuiz();
+        quizBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    buildQuiz();
+
+    // ---- золотая пыль на фоне, чисто для атмосферы ----
+    var canvas = document.getElementById('dust');
+    var ctx = canvas.getContext('2d');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var W = 0, H = 0, parts = [];
+
+    function sizeCanvas() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        canvas.style.width = W + 'px';
+        canvas.style.height = H + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        parts = [];
+        var n = Math.min(70, Math.round(W / 20));
+        for (var i = 0; i < n; i++) {
+            parts.push({
+                x: Math.random() * W,
+                y: Math.random() * H,
+                r: Math.random() * 1.5 + 0.4,
+                vy: Math.random() * 0.25 + 0.05,
+                vx: (Math.random() - 0.5) * 0.15,
+                a: Math.random() * 0.45 + 0.15,
+                ph: Math.random() * Math.PI * 2
+            });
+        }
+    }
+
+    function draw(t) {
+        ctx.clearRect(0, 0, W, H);
+        var time = t / 1000;
+
+        parts.forEach(function (p) {
+            if (!reduce) {
+                p.y -= p.vy;
+                p.x += p.vx + Math.sin(time * 0.6 + p.ph) * 0.12;
+                if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+                if (p.x < -10) p.x = W + 10;
+                if (p.x > W + 10) p.x = -10;
+            }
+            ctx.beginPath();
+            ctx.fillStyle = 'rgba(226, 196, 120,' + (p.a * (0.65 + 0.35 * Math.sin(time + p.ph))).toFixed(3) + ')';
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+        });
+
+        if (!reduce) requestAnimationFrame(draw);
+    }
+
+    sizeCanvas();
+    requestAnimationFrame(draw);
+    window.addEventListener('resize', sizeCanvas);
+
+    // стартовое состояние: если в ссылке есть #slide-N, открываем нужный слайд
+    var start = 0;
+    var hm = /^#slide-(\d+)$/.exec(location.hash);
+    if (hm) {
+        var hi = Number(hm[1]) - 1;
+        if (hi >= 0 && hi < total) start = hi;
+    }
+    if (start > 0) {
+        slides[0].classList.remove('active');
+        slides[0].setAttribute('aria-hidden', 'true');
+        cur = start;
+        slides[cur].classList.add('active');
+        slides[cur].removeAttribute('aria-hidden');
+    }
+
+    update();
+    setHash(cur);
+    setTitle(cur);
+    syncFsBtn();
+})();
+</script>
+
 </body>
 </html>
